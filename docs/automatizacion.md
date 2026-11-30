@@ -182,7 +182,7 @@ I run this script once for each tool, in a clean copy of the project, with the p
 
 Measurements from 30 November 2026, average of 5 attempts. Each value shows the `real` / `user` time in seconds, and the number of dependencies.
 
-- Poe the Poet 0.49.0: s / s, dependencies
+- Poe the Poet 0.49.0: 0.53 s / 0.42 s, 1 dependency (pyyaml)
 - Taskipy 1.14.1:  s /  s,  dependencies
 - just 1.59.0:  s /  s,  dependencies
 - Invoke 3.0.3:  s /  s,  dependencies
