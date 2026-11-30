@@ -58,7 +58,7 @@ Conditions:
 - WSL (Ubuntu 26.04.1) with Python 3.14.4, because CI and containers will run on Linux
 - each tool starts from a copy of the project with the same `pyproject.toml`
 - 5 attempts per measurement, I keep the average
-- After each tries I delete the tool.
+- After each tries I delete the tool, cache, .env and lock files.
 - the `time` command gives two times, and I record both: the real time (`real`) and the tool's computing time (`user`).
 
 #### Script
@@ -68,7 +68,7 @@ Conditions:
 
 for i in 1 2 3 4 5; do
   echo "Test $i"
-  chmod -R u+w ~/.cache # to erase the cache of poetry
+  chmod -R u+w ~/.cache # Poetry put read-only files
   rm -rf .venv *.lock ~/.cache ~/.local/bin/$1 ~/.local/share/$2
   echo "Installing tool"
   time bash -c "$3"
@@ -101,6 +101,7 @@ Screenshots of the measurements:
 
 
 ### 2.6 Choice
+uv is the fastest tool, for both criteria: 9.55 s / 0.64 s to install the tool and 4.36 s / 1.05 s to install the project. This is why uv will be my choice. With PDM I would only need one tool, but the problem is that it takes too much time compared to uv.
 
 ## 3. The task manager
 
