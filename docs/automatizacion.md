@@ -202,3 +202,5 @@ Screenshots of the measurements:
 ![Invoke](../img/invoke.png)
 
 ### 3.6 Choice
+
+Based on the results, just is the best solution in my case, because it has no dependencies and it is also the fastest (0.41 s / 0.34 s). Invoke is the slowest, so I don't consider it.
