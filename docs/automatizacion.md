@@ -25,7 +25,7 @@ The two criteria that I will measure are the installation time of the tool and t
 
 These are the most important criteria for my project. According to the course guide, these tools will be used in objectives 5 and 6 (containers and continuous integration), where "installation and execution speed is essential". In those cases, everything is often reinstalled every time.
 
-Also, my code has no dependencies, because it uses `sqlite3` and `csv`, which come with Python. That is why what matters most is the time to install the tool.
+Also, my code has no dependencies. That is why what matters most is the time to install the tool.
 
 
 ### 2.3 Tools studied
@@ -45,78 +45,61 @@ For each tool, I measure two times:
 	- Poetry: `curl -sSL https://install.python-poetry.org | python3 -`
 	- PDM: `curl -sSL https://pdm-project.org/install.sh | bash`
 2. the time to install the project:
-	- a. create the virtual environment (`.venv`);
-	- b. read the dependencies in `pyproject.toml`;
-	- c. resolve the versions and write the lockfile (`uv.lock`, `pdm.lock`, `poetry.lock`);
+	- a. create the virtual environment (`.venv`)
+	- b. read the dependencies in `pyproject.toml`
+	- c. resolve the versions and write the lockfile (`uv.lock`, `pdm.lock`, `poetry.lock`)
 	- d. download and install the packages.
 
 So that the 3 tools do the same work, I told them not to install the project as a package, because it is not one.
 
 
 Conditions:
-- same computer, same network, all 3 tools on the same day;
-- WSL (Ubuntu 26.04.1) with Python 3.14.4, because CI and containers will run on Linux;
-- each tool starts from a copy of the project with the same `pyproject.toml`;
-- each attempt uses a new empty home directory;
-- 5 attempts per measurement, I keep the average;
+- same computer, same network, all 3 tools on the same day
+- WSL (Ubuntu 26.04.1) with Python 3.14.4, because CI and containers will run on Linux
+- each tool starts from a copy of the project with the same `pyproject.toml`
+- 5 attempts per measurement, I keep the average
+- After each tries I delete the tool.
 - the `time` command gives two times, and I record both: the real time (`real`) and the tool's computing time (`user`).
 
 #### Script
 
 ```bash
 #!/bin/bash
-export POETRY_VIRTUALENVS_IN_PROJECT=true
-export UV_NO_MODIFY_PATH=1
-TIMEFORMAT='real %R s   user %U s'
 
 for i in 1 2 3 4 5; do
-  echo "=== Attempt $i ==="
-  export HOME=$(mktemp -d)
-  export PATH=$HOME/.local/bin:/tmp/outil/bin:/usr/local/bin:/usr/bin:/bin
-  rm -rf /tmp/outil .venv *.lock
-  /usr/bin/python3 -m venv /tmp/outil
-
-  echo -n "Install the tool:     "
-  time bash -c "$1" > /dev/null 2>&1
-
-  echo -n "Install the project:  "
-  time bash -c "$2" > log.txt 2>&1
+  echo "Test $i"
+  rm -rf .venv *.lock ~/.cache ~/.local/bin/$1 ~/.local/share/$2
+  echo "Installing tool"
+  time bash -c "$3"
+  echo "Installing project"
+  time $4
 done
-echo -n "Version: "
-bash -c "$3"
+$1 --version
 ```
 
-For example, I use it like this with uv: `./mesure.sh "curl -LsSf https://astral.sh/uv/install.sh | sh" "uv sync" "uv --version"`
+For example, I use it like this with uv: `./mesure.sh uv uv "curl -LsSf https://astral.sh/uv/install.sh | sh" "uv sync"`
 
 ### 2.5 Results
 
-Measurements from 25 November 2026, average of 5 attempts.
-Each cell shows `real` / `user` time, in seconds.
+Measurements from 30 November 2026, average of 5 attempts. Each value shows the `real` / `user` time in seconds.
 
-- uv 0.13.10: installation of the tool 9.47 s / 1.03 s, installation of the project 4.62 s / 2.03 s
-- PDM 2.29.7: installation of the tool 46.30 s / 15.55 s, installation of the project 7.61 s / 5.66 s
-- Poetry 2.5.2: installation of the tool 36.70 s / 18.30 s, installation of the project 5.16 s / 2.57 s
+- uv : installation of the tool  s /  s, installation of the project  s /  s
+- PDM : installation of the tool  s /  s, installation of the project  s /  s
+- Poetry : installation of the tool  s /  s, installation of the project  s /  s
 
 Screenshots of the measurements:
 
-#### 2.5.1 PDM
-![PDM](../img/pdm.png)
-
-#### 2.5.2 uv
+#### 2.5.1 uv
 ![uv](../img/uv.png)
+
+#### 2.5.2 PDM
+![PDM](../img/pdm.png)
 
 #### 2.5.3 Poetry
 ![poetry](../img/poetry.png)
 
 
 ### 2.6 Choice
-I will choose uv.
-
-uv is the fastest tool that I measured, for both criteria.
-- To install the tool, uv is about 4 times faster in `real` time, and about 15 times faster in `user` time.
-- To install the project, the difference is smaller here, but uv is still the fastest.
-
-In the next section I will look for a task tool to use with uv, because we can see that uv is much faster. With PDM I would only need one tool, but the problem is that it takes too much time compared to uv.
 
 ## 3. The task manager
 
