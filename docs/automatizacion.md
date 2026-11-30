@@ -83,7 +83,7 @@ For example, I use it like this with uv: `./mesure.sh uv uv "curl -LsSf https://
 
 Measurements from 30 November 2026, average of 5 attempts. Each value shows the `real` / `user` time in seconds.
 
-- uv : installation of the tool  s /  s, installation of the project  s /  s
+- uv 0.13.10: installation of the tool 9.55 s / 0.64 s, installation of the project 4.36 s / 1.05 s
 - PDM : installation of the tool  s /  s, installation of the project  s /  s
 - Poetry : installation of the tool  s /  s, installation of the project  s /  s
 
