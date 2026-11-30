@@ -126,10 +126,13 @@ Now I will look for a task manager.
 
 - The task manager should work with uv. So it must be installed with `uv add --dev` and run with `uv run`, because I chose uv in part 2.
 - Precise commands: I can launch one task only, without running the others.
+- I want my task manager to be stable and still updated (over the last year)
 
 ### 3.2 Criteria
 
-To compare these tools, I measure the execution time of a task, so I can find which one is the fastest. The task is run much more often than the installation, both by me and in CI.
+To compare these tools, I measured
+- The execution time of a task, so I can find which one is the fastest. The task is run much more often than the installation, both by me and in CI.
+- The number of dependencies of a tool, the minimum is the better. Because I will have to maintain each packages.
 
 ### 3.3 Tools studied
 
@@ -142,47 +145,47 @@ List of task tools for uv: https://github.com/astral-sh/uv/issues/5903
 
 ### 3.4 Test scenario
 
-For each tool, I measure the time to run the `test` task (`pytest`), with the project already installed:
+For each tool, I count its dependencies and I measure the time to run the `test` task (`pytest`), with the project already installed:
 
-1. add the tool with `uv add --dev <tool>`;
-2. define the `test` task in the tool's file;
-3. install the project once with `uv sync` (not measured);
-4. measure `uv run --no-sync <tool> test` 5 times.
+1. I start from a clean copy of the project
+2. I define a simple `test`
+3. I install the project with `uv sync`
+4. I add the tool with `uv add --dev <package_name>`;
+5. I count its dependencies with `uv tree --package <package_name>`
+6. I measure `uv run --no-sync <command> test` 5 times.
 
 Conditions:
 - same computer, same network, all tools on the same day;
 - WSL (Ubuntu 26.04.1) with Python 3.14.4;
-- the project has one minimal test, so that pytest really runs;
+- the project has one minimal test
 - 5 attempts per tool, I keep the average;
 - I record both the `real` and the `user` time.
 
 #### Script
 
 ```bash
-#!/bin/bash
-TIMEFORMAT='real %R s   user %U s'
-
-uv sync > /dev/null 2>&1
+uv sync
+uv add --dev $1
+echo "Number of dependencies: "
+uv tree --package $1
 
 for i in 1 2 3 4 5; do
-  echo "=== Attempt $i ==="
-  echo -n "Run the task:  "
-  time bash -c "$1" > log.txt 2>&1
+  echo "test $i"
+  time uv run --no-sync $2 test
 done
-echo -n "Version: "
-bash -c "$2"
 ```
 
-For example, I use it like this with Poe the Poet: `./mesure_tasks.sh "uv run --no-sync poe test" "uv run --no-sync poe --version"`
+I run this script once for each tool, in a clean copy of the project, with the package name and the command. For example, for Poe the Poet: `./task.sh poethepoet poe`.
+
 
 ### 3.5 Results
 
-Measurements from 26 of november 2026, average of 5 attempts. Each values shows `real` / `user` time, in seconds.
+Measurements from 30 November 2026, average of 5 attempts. Each value shows the `real` / `user` time in seconds, and the number of dependencies.
 
-- Poe the Poet 0.49.0: 0.68 s / 0.57 s
-- Taskipy 1.14.1: 0.82 s / 0.60 s
-- just 1.59.0: 0.56 s / 0.47 s
-- Invoke 3.0.3: 0.85 s / 0.73 s
+- Poe the Poet 0.49.0: s / s, dependencies
+- Taskipy 1.14.1:  s /  s,  dependencies
+- just 1.59.0:  s /  s,  dependencies
+- Invoke 3.0.3:  s /  s,  dependencies
 
 Screenshots of the measurements:
 
@@ -199,9 +202,3 @@ Screenshots of the measurements:
 ![Invoke](../img/invoke.png)
 
 ### 3.6 Choice
-
-I will choose just.
-
-just is the fastest, because it runs the task in 0.56 s in `real` time and 0.47 s in `user` time.
-
-just is the fastest in both `real` and `user` time, so the result does not depend on which one I look at.
