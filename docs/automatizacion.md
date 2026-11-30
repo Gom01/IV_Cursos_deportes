@@ -185,7 +185,7 @@ Measurements from 30 November 2026, average of 5 attempts. Each value shows the 
 - Poe the Poet 0.49.0: 0.53 s / 0.42 s, 1 dependency (pyyaml)
 - Taskipy 1.14.1: 0.43 s / 0.37 s, 3 dependencies (colorama, psutil, tomli)
 - just 1.59.0: 0.41 s / 0.34 s, 0 dependencies
-- Invoke 3.0.3:  s /  s,  dependencies
+- Invoke 3.0.3: 0.64 s / 0.52 s, 0 dependencies
 
 Screenshots of the measurements:
 
