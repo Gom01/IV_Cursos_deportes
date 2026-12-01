@@ -192,3 +192,4 @@ Screenshots of the measurements:
 
 ### 3.6 Choice
 
+Based on my criteria, I will choose just. just is the fastest tool to run the task (0.41 s / 0.34 s) and it has zero dependencies. The installation time does not separate the tools: in `user` time they are all between 0.31 s and 0.38 s, and the `real` time depends on the network.
