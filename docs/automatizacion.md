@@ -130,12 +130,12 @@ List of task tools for uv: https://github.com/astral-sh/uv/issues/5903
 
 ### 3.4 Test scenario
 
-For each tool, I count its dependencies and I measure the time to run the `test` task (`pytest`), with the project already installed:
+For each tool, I count its dependencies and I measure the time to run the `test` task (`pytest`), with the project already installed. I also measure the time of isntallation of the task manager.
 
 1. I start from a clean copy of the project
 2. I define a simple `test`
 3. I install the project with `uv sync`
-4. I add the tool with `uv add --dev <package_name>`;
+4. I add the tool with `uv add --dev <package_name>` and measure the time of installation
 5. I count its dependencies with `uv tree --package <package_name>`
 6. I measure `uv run --no-sync <command> test` 5 times.
 
@@ -150,7 +150,8 @@ Conditions:
 
 ```bash
 uv sync
-uv add --dev $1
+echo "Time of installation of the task manager:"
+time uv add --dev $1
 echo "Number of dependencies: "
 uv tree --package $1
 
@@ -165,12 +166,12 @@ I run this script once for each tool, in a clean copy of the project, with the p
 
 ### 3.5 Results
 
-Measurements from 30 November 2026, average of 5 attempts. Each value shows the `real` / `user` time in seconds, and the number of dependencies.
+Measurements from 01 December 2026, average of 5 attempts. Each value shows the `real` / `user` time in seconds, and the number of dependencies.
 
-- Poe the Poet 0.49.0: 0.53 s / 0.42 s, 1 dependency (pyyaml)
-- Taskipy 1.14.1: 0.43 s / 0.37 s, 3 dependencies (colorama, psutil, tomli)
-- just 1.59.0: 0.41 s / 0.34 s, 0 dependencies
-- Invoke 3.0.3: 0.64 s / 0.52 s, 0 dependencies
+- Poe the Poet 0.49.0: 0.53 s / 0.42 s, 1 dependency (pyyaml), installation  s /  s
+- Taskipy 1.14.1: 0.43 s / 0.37 s, 3 dependencies (colorama, psutil, tomli), installation  s /  s
+- just 1.59.0: 0.41 s / 0.34 s, 0 dependencies, installation  s /  s
+- Invoke 3.0.3: 0.64 s / 0.52 s, 0 dependencies, installation  s /  s
 
 Screenshots of the measurements:
 
