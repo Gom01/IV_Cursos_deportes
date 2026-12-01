@@ -168,10 +168,10 @@ I run this script once for each tool, in a clean copy of the project, with the p
 
 Measurements from 01 December 2026, average of 5 attempts. Each value shows the `real` / `user` time in seconds, and the number of dependencies.
 
-- Poe the Poet 0.49.0: 0.53 s / 0.42 s, 1 dependency (pyyaml), installation  s /  s
-- Taskipy 1.14.1: 0.43 s / 0.37 s, 3 dependencies (colorama, psutil, tomli), installation  s /  s
-- just 1.59.0: 0.41 s / 0.34 s, 0 dependencies, installation  s /  s
-- Invoke 3.0.3: 0.64 s / 0.52 s, 0 dependencies, installation  s /  s
+- Poe the Poet 0.49.0: 0.53 s / 0.42 s, 1 dependency (pyyaml), installation 1.30 s / 0.35 s
+- Taskipy 1.14.1: 0.43 s / 0.37 s, 3 dependencies (colorama, psutil, tomli), installation 2.58 s / 0.38 s
+- just 1.59.0: 0.41 s / 0.34 s, 0 dependencies, installation 1.87 s / 0.35 s
+- Invoke 3.0.3: 0.64 s / 0.52 s, 0 dependencies, installation 6.09 s / 0.31 s
 
 Screenshots of the measurements:
 
@@ -187,6 +187,8 @@ Screenshots of the measurements:
 #### 3.5.4 Invoke
 ![Invoke](../img/invoke.png)
 
+#### 3.5.5 Task Manager Installation
+![TaskManager](../img/task_manager.png)
+
 ### 3.6 Choice
 
-Based on the results, just is the best solution in my case, because it has no dependencies and it is also the fastest (0.41 s / 0.34 s). Invoke is the slowest, so I don't consider it.
