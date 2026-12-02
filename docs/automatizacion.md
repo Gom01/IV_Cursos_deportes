@@ -86,7 +86,7 @@ Measurements from 02 December 2026.
 
 - uv 0.13.12: installation of the tool 4.970 s ± 0.523 s, installation of the project 1.684 s ± 0.377 s
 - PDM (version): installation of the tool 36.441 s ± 2.230 s, installation of the project 11.346 s ± 0.730 s
-- Poetry (version): installation of the tool ... s ± ... s, installation of the project ... s ± ... s
+- Poetry (version): installation of the tool 47.377 s ± 6.550 s, installation of the project 10.769 s ± 1.286 s
 - Hatch (version): installation of the tool ... s ± ... s, installation of the project ... s ± ... s
 
 Screenshots of the measurements:
