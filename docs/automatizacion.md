@@ -69,20 +69,25 @@ Conditions:
 
 ```bash
 ## Installation of the tool
-hyperfine --prepare 'rm -rf ~/.cache <tool_files>' '<install_command>'
+hyperfine --shell=default --prepare 'chmod -R u+w ~/.cache; rm -rf ~/.cache <tool_files>' '<install_command>'
 ## Installation of the project
-hyperfine --prepare 'rm -rf ~/.cache .venv <lockfile>' '<project_command>'
+hyperfine --shell=default --prepare 'chmod -R u+w ~/.cache; rm -rf ~/.cache .venv <lockfile>' '<project_command>'
 ```
 
 For example, I use it like this with uv:
-`hyperfine --prepare 'rm -rf ~/.cache ~/.local/bin/uv' 'curl -LsSf https://astral.sh/uv/install.sh | sh'`
-`hyperfine --prepare 'rm -rf ~/.cache .venv uv.lock' 'uv sync'`
+
+`hyperfine --shell=default --prepare 'chmod -R u+w ~/.cache; rm -rf ~/.cache ~/.local/bin/uv' 'curl -LsSf https://astral.sh/uv/install.sh | sh'`
+
+`hyperfine --shell=default --prepare 'chmod -R u+w ~/.cache; rm -rf ~/.cache .venv uv.lock' 'uv sync'`
 
 ### 2.5 Results
 
 Measurements from 02 December 2026.
 
-...
+- uv 0.13.12: installation of the tool 4.970 s ± 0.523 s, installation of the project 1.684 s ± 0.377 s
+- PDM (version): installation of the tool ... s ± ... s, installation of the project ... s ± ... s
+- Poetry (version): installation of the tool ... s ± ... s, installation of the project ... s ± ... s
+- Hatch (version): installation of the tool ... s ± ... s, installation of the project ... s ± ... s
 
 Screenshots of the measurements:
 
