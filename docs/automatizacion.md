@@ -9,14 +9,14 @@ For my project I need to find a task manager and a dependency manager (Python 3.
 
 ### 2.1 Requirements
 
-The tools I need should follow the Python standards, because it's the language I'm using for my project. As the course guide says: "Si hay un estándar, primero hay que conocerlo; a continuación simplemente hay que seguirlo y adaptar el resto de los criterios al mismo."
+The tools I need should follow the Python standards and the best practices, because it's the language I'm using for my project. As the course guide says: "If there is a standard, you first have to know it; then you simply have to follow it and adapt the rest of the criteria to it."
 
 - The Python standard for describing a project is the `pyproject.toml` file.
 - Dependencies go in `[project]` (PEP 621) and development dependencies in `[dependency-groups]` (PEP 735).
 	- https://packaging.python.org/en/latest/flow/
 	- https://packaging.python.org/en/latest/guides/writing-pyproject-toml/
 
-All the tools that I will use are reproducible, because they all use a lock file (`uv.lock`, `pdm.lock`, `poetry.lock`).
+All the tools that I will use are reproducible, because they all use a lock file (`uv.lock`, `pdm.lock`, `poetry.lock`, `pylock.toml`).
 
 
 ### 2.2 Criteria
@@ -35,8 +35,11 @@ I took the list from the official Python guide: https://packaging.python.org/en/
 - Poetry: https://python-poetry.org/docs/
 - PDM: https://pdm-project.org/en/latest/
 - uv: https://docs.astral.sh/uv/
+- Hatch: https://hatch.pypa.io/
 
 ### 2.4 Test scenario
+
+I use Hyperfine for my tests, because it repeats the measurements and computes statistics on the results (mean and standard deviation). It allows me to be more precise in my tests.
 
 For each tool, I measure two times:
 
@@ -44,49 +47,42 @@ For each tool, I measure two times:
 	- uv: `curl -LsSf https://astral.sh/uv/install.sh | sh`
 	- Poetry: `curl -sSL https://install.python-poetry.org | python3 -`
 	- PDM: `curl -sSL https://pdm-project.org/install.sh | bash`
+	- Hatch: `curl -sSfL https://github.com/pypa/hatch/releases/latest/download/hatch-x86_64-unknown-linux-gnu.tar.gz | tar -xz -C ~/.local/bin && hatch --version`
 2. the time to install the project:
 	- a. create the virtual environment (`.venv`)
 	- b. read the dependencies in `pyproject.toml`
-	- c. resolve the versions and write the lockfile (`uv.lock`, `pdm.lock`, `poetry.lock`)
+	- c. resolve the versions and write the lockfile (`uv.lock`, `pdm.lock`, `poetry.lock`, `pylock.toml`)
 	- d. download and install the packages.
 
-So that the 3 tools do the same work, I told them not to install the project as a package, because it is not one.
+So that the 4 tools do the same work, I told them not to install the project as a package, because it is not one.
 
 
 Conditions:
-- same computer, same network, all 3 tools on the same day
+- same computer, same network, all 4 tools on the same day
 - WSL (Ubuntu 26.04.1) with Python 3.14.4, because CI and containers will run on Linux
+- I will use hyperfine v2.0.0
+- each measurement is reapeated 10 times
 - each tool starts from a copy of the project with the same `pyproject.toml`
-- 5 attempts per measurement, I keep the average
-- After each tries I delete the tool, cache, .env and lock files.
-- the `time` command gives two times, and I record both: the real time (`real`) and the tool's computing time (`user`).
+- Before each tries I delete the tool, cache, .venv and lock files.
 
 #### Script
 
 ```bash
-#!/bin/bash
-
-for i in 1 2 3 4 5; do
-  echo "Test $i"
-  chmod -R u+w ~/.cache # Poetry put read-only files
-  rm -rf .venv *.lock ~/.cache ~/.local/bin/$1 ~/.local/share/$2
-  echo "Installing tool"
-  time bash -c "$3"
-  echo "Installing project"
-  time $4
-done
-$1 --version
+## Installation of the tool
+hyperfine --prepare 'rm -rf ~/.cache <tool_files>' '<install_command>'
+## Installation of the project
+hyperfine --prepare 'rm -rf ~/.cache .venv <lockfile>' '<project_command>'
 ```
 
-For example, I use it like this with uv: `./mesure.sh uv uv "curl -LsSf https://astral.sh/uv/install.sh | sh" "uv sync"`
+For example, I use it like this with uv:
+`hyperfine --prepare 'rm -rf ~/.cache ~/.local/bin/uv' 'curl -LsSf https://astral.sh/uv/install.sh | sh'`
+`hyperfine --prepare 'rm -rf ~/.cache .venv uv.lock' 'uv sync'`
 
 ### 2.5 Results
 
-Measurements from 30 November 2026, average of 5 attempts. Each value shows the `real` / `user` time in seconds.
+Measurements from 02 December 2026.
 
-- uv 0.13.10: installation of the tool 9.55 s / 0.64 s, installation of the project 4.36 s / 1.05 s
-- PDM 2.29.8: installation of the tool 28.30 s / 9.38 s, installation of the project 5.35 s / 2.67 s
-- Poetry 2.5.2: installation of the tool 26.71 s / 10.66 s, installation of the project 5.29 s / 1.82 s
+...
 
 Screenshots of the measurements:
 
@@ -99,9 +95,13 @@ Screenshots of the measurements:
 #### 2.5.3 Poetry
 ![poetry](../img/poetry.png)
 
+#### 2.5.4 Hatch
+![Hatch](../img/hatch.png)
+
 
 ### 2.6 Choice
-uv is the fastest tool, for both criteria: 9.55 s / 0.64 s to install the tool and 4.36 s / 1.05 s to install the project. This is why uv will be my choice. With PDM I would only need one tool, but the problem is that it takes too much time compared to uv.
+
+...
 
 ## 3. The task manager
 
@@ -128,8 +128,6 @@ To compare these tools, I will measure:
 List of task tools for uv: https://github.com/astral-sh/uv/issues/5903
 
 ### 3.4 Test scenario
-
-I use Hyperfine for my tests, because it repeats the measurements and computes statistics on the results (mean and standard deviation). It allows me to be more precise in my tests.
 
 For each tool, I measure it's installation time, then I measure the time it takes to launch a task.
 
