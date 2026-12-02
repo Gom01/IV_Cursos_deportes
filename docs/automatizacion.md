@@ -165,15 +165,17 @@ For each tool, I launch both commands.
 
 Measurements from 2 December 2026 with Hyperfine (mean ± standard deviation, 20 runs).
 
-- Poe the Poet (0.49.0): installation 1.915 s ± 0.467 s, task execution ... s ± ... s
+- Poe the Poet (0.49.0): installation 1.915 s ± 0.467 s, task execution 0.687 s ± 0.050 s
 - pyproject-runner (0.3.1): installation 1.146 s ± 0.081 s, task execution ... s ± ... s
 
 Screenshots of the measurements:
 
 #### 3.5.1 Poe the Poet
 ![Poe](../img/poe.png)
+![Poe-test](../img/poe-test.png)
 
 #### 3.5.2 pyproject-runner
 ![Pyproject-runner](../img/pyproject-runner.png)
+![Pyproject-runner-test](../img/pyproject-runner-test.png)
 
 ### 3.6 Choice
