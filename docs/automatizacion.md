@@ -82,12 +82,12 @@ For example, I use it like this with uv:
 
 ### 2.5 Results
 
-Measurements from 02 December 2026.
+Measurements from 2 December 2026 (hyperfine, 10 runs):
 
-- uv 0.13.12: installation of the tool 4.970 s ± 0.523 s, installation of the project 1.684 s ± 0.377 s
-- PDM (version): installation of the tool 36.441 s ± 2.230 s, installation of the project 11.346 s ± 0.730 s
-- Poetry (version): installation of the tool 47.377 s ± 6.550 s, installation of the project 10.769 s ± 1.286 s
-- Hatch (version): installation of the tool ... s ± ... s, installation of the project ... s ± ... s
+- uv 0.13.12: tool 4.97 s ± 0.52, project 1.68 s ± 0.38
+- PDM 2.29.8: tool 36.44 s ± 2.23, project 11.35 s ± 0.73
+- Poetry 2.5.2: tool 47.38 s ± 6.55, project 10.77 s ± 1.29
+- Hatch 1.18.2: tool 17.06 s ± 2.56, project 6.03 s ± 0.57
 
 Screenshots of the measurements:
 
