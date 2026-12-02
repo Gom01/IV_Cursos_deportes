@@ -71,14 +71,14 @@ Conditions:
 ## Installation of the tool
 hyperfine --shell=default --prepare 'chmod -R u+w ~/.cache; rm -rf ~/.cache <tool_files>' '<install_command>'
 ## Installation of the project
-hyperfine --shell=default --prepare 'chmod -R u+w ~/.cache; rm -rf ~/.cache .venv <lockfile>' '<project_command>'
+hyperfine --prepare 'rm -rf <tool_cache> .venv <lockfile>' '<project_command>'
 ```
 
 For example, I use it like this with uv:
 
 `hyperfine --shell=default --prepare 'chmod -R u+w ~/.cache; rm -rf ~/.cache ~/.local/bin/uv' 'curl -LsSf https://astral.sh/uv/install.sh | sh'`
 
-`hyperfine --shell=default --prepare 'chmod -R u+w ~/.cache; rm -rf ~/.cache .venv uv.lock' 'uv sync'`
+`hyperfine --prepare 'rm -rf ~/.cache/uv .venv uv.lock' 'uv sync'`
 
 ### 2.5 Results
 
@@ -105,8 +105,7 @@ Screenshots of the measurements:
 
 
 ### 2.6 Choice
-
-...
+Based on the tests, we can see that uv is the fastest for both criteria, and by far, 4.97s to install the tool and 1.68 s to install the project. That is why I choose uv.
 
 ## 3. The task manager
 
