@@ -1,10 +1,3 @@
-# Choosing a dependency manager and a task manager
-
-## 1. Goal
-
-For my project I need to find a task manager and a dependency manager (Python 3.14).
-
-
 ## 2. The dependency manager
 
 ### 2.1 Requirements
@@ -18,15 +11,9 @@ The tools I need should follow the Python standards and the best practices, beca
 
 All the tools that I will use are reproducible, because they all use a lock file (`uv.lock`, `pdm.lock`, `poetry.lock`, `pylock.toml`).
 
-
 ### 2.2 Criteria
 
-The two criteria that I will measure are the installation time of the tool and the installation time of the project.
-
-These are the most important criteria for my project. According to the course guide, these tools will be used in objectives 5 and 6 (containers and continuous integration), where "installation and execution speed is essential". In those cases, everything is often reinstalled every time.
-
-Also, my code has no dependencies. That is why what matters most is the time to install the tool.
-
+I will measure the installation time of the tool because it is the most important criterion for my project. According to the course guide, these tools will be used in objectives 5 and 6 (containers and continuous integration), where "installation and execution speed is essential". In those cases, everything is often reinstalled every time. My code has no dependencies.
 
 ### 2.3 Tools studied
 
@@ -41,53 +28,39 @@ I took the list from the official Python guide: https://packaging.python.org/en/
 
 I use Hyperfine for my tests, because it repeats the measurements and computes statistics on the results (mean and standard deviation). It allows me to be more precise in my tests.
 
-For each tool, I measure two times:
+For each tool, I measure the time to install it, with the command given on its official website:
 
-1. the time to install the tool, with the command given on its official website:
-	- uv: `curl -LsSf https://astral.sh/uv/install.sh | sh`
-	- Poetry: `curl -sSL https://install.python-poetry.org | python3 -`
-	- PDM: `curl -sSL https://pdm-project.org/install.sh | bash`
-	- Hatch: `curl -sSfL https://github.com/pypa/hatch/releases/latest/download/hatch-x86_64-unknown-linux-gnu.tar.gz | tar -xz -C ~/.local/bin && hatch --version`
-2. the time to install the project:
-	- a. create the virtual environment (`.venv`)
-	- b. read the dependencies in `pyproject.toml`
-	- c. resolve the versions and write the lockfile (`uv.lock`, `pdm.lock`, `poetry.lock`, `pylock.toml`)
-	- d. download and install the packages.
-
-So that the 4 tools do the same work, I told them not to install the project as a package, because it is not one.
-
+- uv: `curl -LsSf https://astral.sh/uv/install.sh | sh`
+- Poetry: `curl -sSL https://install.python-poetry.org | python3 -`
+- PDM: `curl -sSL https://pdm-project.org/install.sh | bash`
+- Hatch: `curl -sSfL https://github.com/pypa/hatch/releases/latest/download/hatch-x86_64-unknown-linux-gnu.tar.gz | tar -xz -C ~/.local/bin && hatch --version`
 
 Conditions:
 - same computer, same network, all 4 tools on the same day
 - WSL (Ubuntu 26.04.1) with Python 3.14.4, because CI and containers will run on Linux
-- I will use hyperfine v2.0.0
-- each measurement is reapeated 10 times
-- each tool starts from a copy of the project with the same `pyproject.toml`
-- Before each tries I delete the tool, cache, .venv and lock files.
+- I use hyperfine v2.0.0
+- each measurement is repeated 10 times
+- before each try, I delete the tool and the cache
 
 #### Script
 
 ```bash
 ## Installation of the tool
 hyperfine --shell=default --prepare 'chmod -R u+w ~/.cache; rm -rf ~/.cache <tool_files>' '<install_command>'
-## Installation of the project
-hyperfine --prepare 'rm -rf <tool_cache> .venv <lockfile>' '<project_command>'
 ```
 
 For example, I use it like this with uv:
 
 `hyperfine --shell=default --prepare 'chmod -R u+w ~/.cache; rm -rf ~/.cache ~/.local/bin/uv' 'curl -LsSf https://astral.sh/uv/install.sh | sh'`
 
-`hyperfine --prepare 'rm -rf ~/.cache/uv .venv uv.lock' 'uv sync'`
-
 ### 2.5 Results
 
-Measurements from 2 December 2026 (hyperfine, 10 runs):
+Measurements from 2 December 2026 (hyperfine, 10 runs, mean ± standard deviation):
 
-- uv 0.13.12: tool 4.97 s ± 0.52, project 1.68 s ± 0.38
-- PDM 2.29.8: tool 36.44 s ± 2.23, project 11.35 s ± 0.73
-- Poetry 2.5.2: tool 47.38 s ± 6.55, project 10.77 s ± 1.29
-- Hatch 1.18.2: tool 17.06 s ± 2.56, project 6.03 s ± 0.57
+- uv 0.13.12: 4.97 s ± 0.52 s
+- PDM 2.29.8: 36.44 s ± 2.23 s
+- Poetry 2.5.2: 47.38 s ± 6.55 s
+- Hatch 1.18.2: 17.06 s ± 2.56 s
 
 Screenshots of the measurements:
 
@@ -98,14 +71,14 @@ Screenshots of the measurements:
 ![PDM](../img/pdm.png)
 
 #### 2.5.3 Poetry
-![poetry](../img/poetry.png)
+![Poetry](../img/poetry.png)
 
 #### 2.5.4 Hatch
 ![Hatch](../img/hatch.png)
 
-
 ### 2.6 Choice
-Based on the tests, we can see that uv is the fastest for both criteria, and by far, 4.97s to install the tool and 1.68 s to install the project. That is why I choose uv.
+
+Based on the tests, we can see that uv is the fastest by far, 4.97 s to install the tool. That is why I choose uv.
 
 ## 3. The task manager
 
