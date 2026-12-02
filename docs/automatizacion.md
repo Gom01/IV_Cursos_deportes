@@ -1,3 +1,9 @@
+# Choosing a dependency manager and a task manager
+
+## 1. Goal
+
+For my project I need to find a task manager and a dependency manager (Python 3.14).
+
 ## 2. The dependency manager
 
 ### 2.1 Requirements
@@ -155,4 +161,4 @@ Screenshots of the measurements:
 ![test](../img/test.png)
 
 ### 3.6 Choice
-My choice is pyproject-runner, because its installation is clearly faster than Poe the Poet (1.146s). For the execution of tasks, both tools are almost the same: pyproject-runner is a bit faster on average, but the difference is too small to be significant.
+My choice is pyproject-runner, because its installation is clearly faster than Poe the Poet (1.146 s vs 1.915 s). For the execution of tasks, both tools are almost the same: the difference is too small to be significant.
