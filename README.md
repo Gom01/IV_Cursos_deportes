@@ -97,29 +97,26 @@ Many runners and hikers all over Switzerland have the same need and use the same
 - [SSH Configuración](img/ssh_test.png)
 
 
-### Requirements
+## Requirements
 
-They only need to be installed once, outside the project:
+It only needs to be installed once, outside the project:
 
-- Python 3.14.
-- uv (dependency manager) and just (task tool):
+- uv (dependency manager):
 
   ```bash
-  git clone https://github.com/Gom01/IV_Cursos_deportes.git
-  cd IV_Cursos_deportes
-  pip install uv rust-just
+  curl -LsSf https://astral.sh/uv/install.sh | sh
   ```
 
-### Tasks
+## Tasks
 
 ```bash
-just install
-just test
-just check
+uv run rr install
+uv run rr test
+uv run rr check
 ```
 
-- `just install`: creates the virtual environment and installs the development dependencies, with the versions pinned in `uv.lock`.
-- `just test`: runs the tests with pytest. There are no tests at the moment.
-- `just check`: only checks the syntax of the code, including the model entities. It compiles the files without running them, so it detects syntax errors without launching the program.
+- `uv run rr install`: creates the virtual environment and installs the development dependencies, with the versions pinned in `uv.lock`.
+- `uv run rr test`: runs the tests with pytest. There are no tests at the moment.
+- `uv run rr check`: only checks the syntax of the code, including the model entities. It compiles the files without running them, so it detects syntax errors without launching the program.
 
 - [docs/automatizacion.md](docs/automatizacion.md)
