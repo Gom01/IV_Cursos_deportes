@@ -180,3 +180,4 @@ Screenshots of the measurements:
 ![test](../img/test.png)
 
 ### 3.6 Choice
+My choice is pyproject-runner, because its installation is clearly faster than Poe the Poet (1.146s). For the execution of tasks, both tools are almost the same: pyproject-runner is a bit faster on average, but the difference is too small to be significant.
