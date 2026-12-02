@@ -105,91 +105,75 @@ uv is the fastest tool, for both criteria: 9.55 s / 0.64 s to install the tool a
 
 ## 3. The task manager
 
-Now I will look for a task manager.
+The task manager should follow the standards and best practices of Python. The PEP 518 explains that tools should put their configuration in the `[tool]` table of the `pyproject.toml` (https://packaging.python.org/en/latest/specifications/pyproject-toml/). That is why I will only analyse the tools which use the `pyproject.toml` file.
 
 ### 3.1 Requirements
 
 - The task manager should work with uv. So it must be installed with `uv add --dev` and run with `uv run`, because I chose uv in part 2.
-- Precise commands: I can launch one task only, without running the others.
-- I want my task manager to be stable and still updated (over the last year)
+- Precise commands: I can launch only one task, without running the others.
+- I want my task manager to be stable and still updatedand (last version less than one year)
+- I will only use a tool which can put its tasks inside the `pyproject.toml`.
 
 ### 3.2 Criteria
 
-To compare these tools, I measured
+To compare these tools, I will measure:
+- The installation time of the task manager.
 - The execution time of a task, so I can find which one is the fastest. The task is run much more often than the installation, both by me and in CI.
-- The number of dependencies of a tool, the minimum is the better. Because I will have to maintain each packages.
 
 ### 3.3 Tools studied
 
 - Poe the Poet: https://poethepoet.natn.io/
-- Taskipy: https://pypi.org/project/taskipy/
-- just: https://just.systems/man/en/
-- Invoke: https://docs.pyinvoke.org/en/stable/
+- pyproject-runner: https://pypi.org/project/pyproject-runner/
 
 List of task tools for uv: https://github.com/astral-sh/uv/issues/5903
 
 ### 3.4 Test scenario
 
-For each tool, I count its dependencies and I measure the time to run the `test` task (`pytest`), with the project already installed. I also measure the time of isntallation of the task manager.
+I use Hyperfine for my tests, because it repeats the measurements and computes statistics on the results (mean and standard deviation). It allows me to be more precise in my tests.
 
-1. I start from a clean copy of the project
-2. I define a simple `test`
-3. I install the project with `uv sync`
-4. I add the tool with `uv add --dev <package_name>` and measure the time of installation
-5. I count its dependencies with `uv tree --package <package_name>`
-6. I measure `uv run --no-sync <command> test` 5 times.
+For each tool, I measure it's installation time, then I measure the time it takes to launch a task.
+
+Test 1
+- I start from a clean copy of the project.
+- Installation of the project with `uv sync` (not measured).
+- The other tool is uninstalled before the measurement.
+- Measurement of the installation time of the tool, 20 times. Before each run, the tool is uninstalled and the cache is emptied.
+
+Test 2
+- Installation of the two tools with `uv add --dev <package_name>` (not measured).
+- Adding a task `test = "pytest"` in the `pyproject.toml`.
+- Launching the task 20 times and measuring it, after 3 warm-up runs.
 
 Conditions:
 - same computer, same network, all tools on the same day;
+- Hyperfine version 2.0.0 for the benchmarking;
 - WSL (Ubuntu 26.04.1) with Python 3.14.4;
-- the project has one minimal test
-- 5 attempts per tool, I keep the average;
-- I record both the `real` and the `user` time.
+- the project has one minimal test.
 
 #### Script
 
 ```bash
-uv sync
-echo "Time of installation of the task manager:"
-time uv add --dev $1
-echo "Number of dependencies: "
-uv tree --package $1
-
-for i in 1 2 3 4 5; do
-  echo "test $i"
-  time uv run --no-sync $2 test
-done
+## Measuring the installation of the tool
+hyperfine --runs 20 --prepare 'uv remove --dev <package_name>; uv cache clean' 'uv add --dev <package_name>'
+## Measuring the task
+hyperfine --warmup 3 --runs 20 'uv run --no-sync <command> test'
 ```
 
-I run this script once for each tool, in a clean copy of the project, with the package name and the command. For example, for Poe the Poet: `./task.sh poethepoet poe`.
-
+For each tool, I launch both commands.
 
 ### 3.5 Results
 
-Measurements from 01 December 2026, average of 5 attempts. Each value shows the `real` / `user` time in seconds, and the number of dependencies.
+Measurements from 2 December 2026 with Hyperfine (mean ± standard deviation, 20 runs).
 
-- Poe the Poet 0.49.0: 0.53 s / 0.42 s, 1 dependency (pyyaml), installation 1.30 s / 0.35 s
-- Taskipy 1.14.1: 0.43 s / 0.37 s, 3 dependencies (colorama, psutil, tomli), installation 2.58 s / 0.38 s
-- just 1.59.0: 0.41 s / 0.34 s, 0 dependencies, installation 1.87 s / 0.35 s
-- Invoke 3.0.3: 0.64 s / 0.52 s, 0 dependencies, installation 6.09 s / 0.31 s
+- Poe the Poet (version): installation ... s ± ... s, task execution ... s ± ... s
+- pyproject-runner (version): installation ... s ± ... s, task execution ... s ± ... s
 
 Screenshots of the measurements:
 
 #### 3.5.1 Poe the Poet
 ![Poe](../img/poe.png)
 
-#### 3.5.2 Taskipy
-![Taskipy](../img/taskipy.png)
-
-#### 3.5.3 just
-![just](../img/just.png)
-
-#### 3.5.4 Invoke
-![Invoke](../img/invoke.png)
-
-#### 3.5.5 Task Manager Installation
-![TaskManager](../img/task_manager.png)
+#### 3.5.2 pyproject-runner
+![Pyproject-runner](../img/pyproject-runner.png)
 
 ### 3.6 Choice
-
-Based on my criteria, I will choose just. just is the fastest tool to run the task (0.41 s / 0.34 s) and it has zero dependencies. The installation time does not separate the tools: in `user` time they are all between 0.31 s and 0.38 s, and the `real` time depends on the network.
