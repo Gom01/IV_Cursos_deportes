@@ -156,7 +156,7 @@ Conditions:
 ## Measuring the installation of the tool
 hyperfine --runs 20 --prepare 'uv remove --dev <package_name>; uv cache clean' 'uv add --dev <package_name>'
 ## Measuring the task
-hyperfine --warmup 3 --runs 20 'uv run --no-sync <command> test'
+hyperfine --warmup 3 --runs 20 'uv run --no-sync poe test' 'uv run --no-sync rr test'
 ```
 
 For each tool, I launch both commands.
@@ -165,17 +165,18 @@ For each tool, I launch both commands.
 
 Measurements from 2 December 2026 with Hyperfine (mean ± standard deviation, 20 runs).
 
-- Poe the Poet (0.49.0): installation 1.915 s ± 0.467 s, task execution 0.687 s ± 0.050 s
-- pyproject-runner (0.3.1): installation 1.146 s ± 0.081 s, task execution 0.631 s ± 0.062 s
+- Poe the Poet (0.49.0): installation 1.915 s ± 0.467 s, task execution 0.690 s ± 0.058 s
+- pyproject-runner (0.3.1): installation 1.146 s ± 0.081 s, task execution 0.661 s ± 0.071 s
 
 Screenshots of the measurements:
 
 #### 3.5.1 Poe the Poet
 ![Poe](../img/poe.png)
-![Poe-test](../img/poe-test.png)
 
 #### 3.5.2 pyproject-runner
 ![Pyproject-runner](../img/pyproject-runner.png)
-![Pyproject-runner-test](../img/pyproject-runner-test.png)
+
+#### 3.5.3 tests
+![test](../img/test.png)
 
 ### 3.6 Choice
