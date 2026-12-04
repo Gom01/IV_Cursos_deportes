@@ -69,7 +69,7 @@ Measurements from 2 December 2026 (hyperfine, 10 runs, mean ± standard deviatio
 
 - uv 0.13.12: installation time 4.97 s ± 0.52 s, command execution time 0.122 s ± 0.021 s
 - PDM 2.29.8: installation time 36.44 s ± 2.23 s, command execution time 0.940 s ± 0.065 s
-- Poetry 2.5.2: installation time 47.38 s ± 6.55 s, execution time ... s ± ... s
+- Poetry 2.5.2: installation time 47.38 s ± 6.55 s, command execution time 1.061 s ± 0.096 s
 - Hatch 1.18.2: installation time 17.06 s ± 2.56 s, execution time ... s ± ... s
 
 Screenshots of the measurements:
