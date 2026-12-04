@@ -37,8 +37,11 @@ Source: [opendata.swiss](https://opendata.swiss/fr/dataset/swisstlm3d-wanderwege
 Columns I use:
 
 - `uuid`: unique identifier of each section. It helps me know which sections make up a route.
+
 - `wanderwege`: official difficulty category of the section (Wanderweg, Bergwanderweg or Alpinwanderweg). It helps me avoid proposing paths that are more difficult than what the user asks for.
+
 - `geometry`: list of points (x, y, z) of the section. x and y are LV95 coordinates (the official Swiss system, in metres) and z is the altitude. It helps me calculate the distance and the elevation gain, and know which sections touch each other.
+
 
 Example (the `geometry` column already decoded):
 
