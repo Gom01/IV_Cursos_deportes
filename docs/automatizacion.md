@@ -42,11 +42,11 @@ For each tool, I measure the time to install it, with the command given on its o
 - Hatch: `curl -sSfL https://github.com/pypa/hatch/releases/latest/download/hatch-x86_64-unknown-linux-gnu.tar.gz | tar -xz -C ~/.local/bin && hatch --version`
 
 Conditions:
-- same computer, same network, all 4 tools on the same day
+- same computer, same network
 - WSL (Ubuntu 26.04.1) with Python 3.14.4, because CI and containers will run on Linux
 - I use hyperfine v2.0.0
 - each measurement is repeated 10 times
-- before each try, I delete the tool and the cache
+- before each try, I delete the tool and the cache (only for the tool installation)
 
 #### Script
 
@@ -65,7 +65,7 @@ For example, I use it like this with uv:
 
 ### 2.5 Results
 
-Measurements from 2 December 2026 (hyperfine, 10 runs, mean ± standard deviation):
+Measurements from 2/4 December 2026 (hyperfine, 10 runs, mean ± standard deviation):
 
 - uv 0.13.12: installation time 4.97 s ± 0.52 s, command execution time 0.122 s ± 0.021 s
 - PDM 2.29.8: installation time 36.44 s ± 2.23 s, command execution time 0.940 s ± 0.065 s
@@ -91,7 +91,7 @@ Screenshots of the measurements:
 
 ### 2.6 Choice
 
-Based on the tests, we can see that uv is the fastest by far, 4.97 s to install the tool. That is why I choose uv.
+Based on the tests, we can see that uv is the fastest by far, 4.97 s to install the tool. It is also the fastest to run commands (0.122s). That is why I choose uv.
 
 ## 3. The task manager
 
