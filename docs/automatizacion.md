@@ -70,10 +70,11 @@ For example, I use it like this with uv:
 ### 2.5 Results
 
 Measurements from 2/4 December 2026 (hyperfine, 10 runs, mean ± standard deviation):
-- uv 0.13.12: installation time 4.97 s ± 0.52 s, command execution time 0.122 s ± 0.021 s, size MB
-- PDM 2.29.8: installation time 36.44 s ± 2.23 s, command execution time 0.940 s ± 0.065 s, size MB
-- Poetry 2.5.2: installation time 47.38 s ± 6.55 s, command execution time 1.061 s ± 0.096 s, size  MB
-- Hatch 1.18.2: installation time 17.06 s ± 2.56 s, command execution time 0.409 s ± 0.041 s, size  MB
+
+- uv 0.13.12: installation time 4.97 s ± 0.52 s, command execution time 0.122 s ± 0.021 s, size 38 MB
+- PDM 2.29.8: installation time 36.44 s ± 2.23 s, command execution time 0.940 s ± 0.065 s, size 81 MB
+- Poetry 2.5.2: installation time 47.38 s ± 6.55 s, command execution time 1.061 s ± 0.096 s, size 125 MB
+- Hatch 1.18.2: installation time 17.06 s ± 2.56 s, command execution time 0.409 s ± 0.041 s, size 173 MB
 
 Screenshots of the measurements:
 
@@ -97,7 +98,7 @@ Screenshots of the measurements:
 
 ### 2.6 Choice
 
-Based on the tests, we can see that uv is the fastest by far, 4.97 s to install the tool. It is also the fastest to run commands (0.122s). That is why I choose uv.
+Based on the tests, we can see that uv is the fastest by far, 4.97 s to install the tool. It is also the fastest to run commands (0.122 s). The size of this tool is also smaller than the others (38 MB). That is why I choose uv.
 
 ## 3. The task manager
 
