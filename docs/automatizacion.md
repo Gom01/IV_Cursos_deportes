@@ -15,11 +15,11 @@ The tools I need should follow the Python standards and the best practices, beca
 	- https://packaging.python.org/en/latest/flow/
 	- https://packaging.python.org/en/latest/guides/writing-pyproject-toml/
 
-All the tools that I will use are reproducible, because they all use a lock file (`uv.lock`, `pdm.lock`, `poetry.lock`, `pylock.toml`).
+All the tools that I will use are reproducible, because they all use a lock file (`uv.lock`, `pdm.lock`, `poetry.lock`, `pylock.toml`). 
 
 ### 2.2 Criteria
 
-I will measure the installation time of the tool, and also the execution time of a command, because I will use it very often, both by me and in CI/CD. According to the course guide, these tools will be used in objectives 5 and 6 (containers and continuous integration), where "installation and execution speed is essential". In those cases, everything is often reinstalled every time. My code has no dependencies.
+I will measure the installation time of the tool, and also the execution time of a command, because I will use it very often, both by me and in CI/CD. According to the course guide, these tools will be used in objectives 5 and 6 (containers and continuous integration), where "installation and execution speed is essential". In those cases, everything is often reinstalled every time. Also the size of the tools is an important criterion, because during the CI/CD, a heavier tool will add more time for download. My code has no dependencies.
 
 ### 2.3 Tools studied
 
@@ -34,7 +34,7 @@ I took the list from the official Python guide: https://packaging.python.org/en/
 
 I use Hyperfine for my tests, because it repeats the measurements and computes statistics on the results (mean and standard deviation). It allows me to be more precise in my tests.
 
-For each tool, I measure the time to install it, with the command given on its official website and also the time to execute a command:
+For each tool, I measure the time to install it, with the command given on its official website and also the time to execute a command. I measure also the size of the tool:
 
 - uv: `curl -LsSf https://astral.sh/uv/install.sh | sh`
 - Poetry: `curl -sSL https://install.python-poetry.org | python3 -`
@@ -55,6 +55,8 @@ Conditions:
 hyperfine --shell=default --prepare 'chmod -R u+w ~/.cache; rm -rf ~/.cache <tool_files>' '<install_command>'
 ## Execution of the tool
 hyperfine --warmup 3 --runs 20 '<tool> run python -m compileall -q src'
+## Measuring of the size
+du -shc <tool_files>
 ```
 
 For example, I use it like this with uv:
@@ -63,14 +65,15 @@ For example, I use it like this with uv:
 
 `hyperfine --warmup 3 --runs 20 'uv run python -m compileall -q src'`
 
+`du -shc ~/.local/bin/uv ~/.local/bin/uvx`
+
 ### 2.5 Results
 
 Measurements from 2/4 December 2026 (hyperfine, 10 runs, mean ± standard deviation):
-
-- uv 0.13.12: installation time 4.97 s ± 0.52 s, command execution time 0.122 s ± 0.021 s
-- PDM 2.29.8: installation time 36.44 s ± 2.23 s, command execution time 0.940 s ± 0.065 s
-- Poetry 2.5.2: installation time 47.38 s ± 6.55 s, command execution time 1.061 s ± 0.096 s
-- Hatch 1.18.2: installation time 17.06 s ± 2.56 s, command execution time 0.409 s ± 0.041 s
+- uv 0.13.12: installation time 4.97 s ± 0.52 s, command execution time 0.122 s ± 0.021 s, size MB
+- PDM 2.29.8: installation time 36.44 s ± 2.23 s, command execution time 0.940 s ± 0.065 s, size MB
+- Poetry 2.5.2: installation time 47.38 s ± 6.55 s, command execution time 1.061 s ± 0.096 s, size  MB
+- Hatch 1.18.2: installation time 17.06 s ± 2.56 s, command execution time 0.409 s ± 0.041 s, size  MB
 
 Screenshots of the measurements:
 
@@ -88,6 +91,9 @@ Screenshots of the measurements:
 
 #### 2.5.5 Command execution time
 ![Command](../img/command.png)
+
+#### 2.5.6 Size of the tool
+![Size](../img/size.png)
 
 ### 2.6 Choice
 
