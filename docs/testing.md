@@ -122,3 +122,14 @@ I then tested if each runner created a cache, where, and if it was possible to p
 With these parameters, none of the three runners writes files in the directory.
 
 ![cache](../img/cache.png)
+
+I then measured the execution time of the tests with hyperfine (mean of 20 runs), and we see a real difference.
+
+Results:
+- unittest: 72.8 ms ± 6.4 ms
+- nose2: 143.7 ms ± 18.2 ms
+- pytest: 410.2 ms ± 34.6 ms
+
+![execution_time](../img/execution_time.png)
+
+We can see that unittest is the fastest to execute.
