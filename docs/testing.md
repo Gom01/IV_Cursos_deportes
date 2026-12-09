@@ -36,8 +36,41 @@ Each file contains the same tests:
 - Compares a float with tolerance (based on the HU1)
 - Shows the expected and obtained values when a test fails
 
-Tests
+This is an example of tests that I used: 
+```python
+def verify_distance(distance):
+    if distance < 0:
+        raise ValueError("The distance cannot be negative")
+    return distance
 
+
+def test_assertpy():
+    assert_that(verify_distance).raises(ValueError).when_called_with(-5).is_equal_to("The distance cannot be negative")
+    print("The ValueError and its message are checked")
+
+    assert_that(8.7 + 1.1).is_close_to(9.8, 0.0001)
+    print("Check that 8.7 + 1.1 is close to 9.8 (with tolerance 0.0001)")
+    try:
+        assert_that(8.7 + 1.1).is_equal_to(9.8)
+    except AssertionError as error:
+        print("Check without tolerance: ", error)
+
+    print("Check that the test should fail")
+    assert_that(16.0).is_equal_to(17.0)
+test_assertpy()
+```
+
+Results (tested on 09/12/2026)
+- assertpy:
+    - The exception and message are in one line
+    - Tolerance works
+    - The failure message shows the expected and obtained values
+- assert: 
+- unittest:
+
+![assertpy](../img/assertpy.png)
+![assert](../img/assert.png)
+![unittest](../img/unittest.png)
 
 
 
