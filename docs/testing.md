@@ -117,3 +117,8 @@ I tested the compatibility of the three runners with unittest, the assertion too
 
 ![compatibilty](../img/compatibilty.png)
 
+I then tested if each runner created a cache, where, and if it was possible to prevent it with a parameter. pytest needs one parameters more to do the same thing (no:cacheprovider)
+
+With these parameters, none of the three runners writes files in the directory.
+
+![cache](../img/cache.png)
