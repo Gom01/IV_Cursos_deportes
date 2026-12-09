@@ -65,7 +65,10 @@ Results (tested on 09/12/2026)
     - The exception and message are in one line
     - Tolerance works
     - The failure message shows the expected and obtained values
-- assert: 
+- assert:
+    - Exception and message have to be written by hand
+    - Tolerance works only with math.isclose
+    - The failure message is empty (AssertionError)
 - unittest:
 
 ![assertpy](../img/assertpy.png)
