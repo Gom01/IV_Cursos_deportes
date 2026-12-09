@@ -19,7 +19,9 @@ All the tools that I will use are reproducible, because they all use a lock file
 
 ### 2.2 Criteria
 
-I will measure the installation time of the tool, and also the execution time of a command, because I will use it very often, both by me and in CI/CD. According to the course guide, these tools will be used in objectives 5 and 6 (containers and continuous integration), where "installation and execution speed is essential". In those cases, everything is often reinstalled every time. Also the size of the tools is an important criterion, because during the CI/CD, a heavier tool will add more time for download. My code has no dependencies.
+I will measure the installation time of the tool, and also the execution time of a command, because I will use it very often, both by me and in CI/CD. According to the course guide, these tools will be used in objectives 5 and 6 (containers and continuous integration), where "installation and execution speed is essential". In those cases, everything is often reinstalled every time.
+Also the size of the tools is an important criterion, because during the CI/CD the tool will be downloaded and then installed on an empty machine. So the lighter the tool is, the better it is. My code has no dependencies.
+My code has no dependencies.
 
 ### 2.3 Tools studied
 
