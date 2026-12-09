@@ -70,6 +70,9 @@ Results (tested on 09/12/2026)
     - Tolerance works only with math.isclose
     - The failure message is empty (AssertionError)
 - unittest:
+    - Exception and message checked with assertRaises and assertEqual
+    - Tolerance works
+    - The failure message shows the expected and obtained values
 
 ![assertpy](../img/assertpy.png)
 ![assert](../img/assert.png)
