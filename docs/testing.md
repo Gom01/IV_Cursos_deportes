@@ -12,23 +12,23 @@ These links contains a list of all the tools I inspected:
 
 ## Assertion tool
 
-Requirements:
+### Requirements:
 - Should be compatible with python 3.14
 - It should still be maintained (one year max)
 - The tool should be mature (no less than one year)
 - It should be able to check that my code raises an exception
 
-Criteria:
+### Criteria:
 - The tool should be able to compare floats with some tolerance (calculating distances HU1)
 - When a test fails, the message should show the expected value and the obtained value
 - The tool should be a part of the python standard library
 
-Tested assertion tool :
+### Tested assertion tool :
 - assert : https://docs.python.org/3.14/reference/simple_stmts.html#the-assert-statement
 - unittest : https://docs.python.org/3.14/library/unittest.html
 - assertpy : https://pypi.org/project/assertpy/
 
-Testing method
+### Testing method
 
 I will create a file for each tool, outside the repository, in a python 3.14 environment created with uv. Each file will be launched with `python <file>.py`, without any runner.
 
@@ -61,7 +61,7 @@ def test_assertpy():
 test_assertpy()
 ```
 
-Results (tested on 09/12/2026)
+### Results (tested on 09/12/2026)
 - assertpy:
     - The exception and message are in one line
     - Tolerance works
@@ -79,7 +79,7 @@ Results (tested on 09/12/2026)
 ![assert](../img/assert.png)
 ![unittest](../img/unittest.png)
 
-Choice 
+### Choice 
 
 I choose unittest.
 
@@ -89,35 +89,43 @@ Based on the results, `assert` needs try/except and the math library to work cor
 
 The test runner and the cli tools and Framework are the same tool in my choices. Which is almost always the case in python
 
-Requirements
+### Requirements
 - Should be compatible with python 3.14
 - It should still be maintained (one year max)
 - The tool should be mature (no less than one year)
 - Can group the tests
 - Can be configured to not write its cache in the project directory
-Criteria
+
+### Criteria
 - The time of execution of the same test should be faster
 - The compatibility with the choosen tools
 
 
-List of tests runners
+### List of tests runners
 - pytest : https://docs.pytest.org/en/stable/
 - nose2 : https://docs.nose2.io/en/latest/
 - unittest : https://docs.python.org/3/library/unittest.html
 
 
-Testing method
+### Testing method
 
 I will be using the environment created with uv, then for the three runners I will measure the time it takes to performs all the assertation tests, for that I will use hyperfine
 - I will test that the runner can use the files created for the assertion
 - I will check if the cache can be disabled, or moved
 - I will run theses test several times and mesure it 
 
+### Results
+
 I tested the compatibility of the three runners with unittest, the assertion tool I chose. Each runner found and ran the 2 tests of the file, so all of them are compatible.
 
 ![compatibilty](../img/compatibilty.png)
 
-I then tested if each runner created a cache, where, and if it was possible to prevent it with a parameter. pytest needs one parameters more to do the same thing (no:cacheprovider)
+I then tested if each runner created a cache, and if it was possible to prevent it with a parameter. pytest needs one more parameter to do the same thing as nose2 and unittest (`-p no:cacheprovider`):
+
+```bash
+uv run python -B -m unittest try_runner.py
+uv run python -B -m pytest -p no:cacheprovider try_runner.py
+```
 
 With these parameters, none of the three runners writes files in the directory.
 
@@ -134,6 +142,6 @@ Results:
 
 We can see that unittest is the fastest to execute.
 
-Choice
+### Choice
 
-Based on the results, I choose unittest because it is the fastest to execute. It also comes with Python, and it is the assertion tool I already chose. I can also say that the size of unittest is nothing because it is already in python.
+Based on the results, I choose unittest because it is the fastest to execute. It also comes with Python, and it is the assertion tool I already chose. I can also say that the size of unittest is nothing because it is already in python, which is important because I won't need to download and install anything during the ci/cd.
