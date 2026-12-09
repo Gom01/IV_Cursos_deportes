@@ -109,6 +109,11 @@ List of tests runners
 Testing method
 
 I will be using the environment created with uv, then for the three runners I will measure the time it takes to performs all the assertation tests, for that I will use hyperfine
-- I will check if the cache can be disabled, or moved
 - I will test that the runner can use the files created for the assertion
+- I will check if the cache can be disabled, or moved
 - I will run theses test several times and mesure it 
+
+I tested the compatibility of the three runners with unittest, the assertion tool I chose. Each runner found and ran the 2 tests of the file, so all of them are compatible.
+
+![compatibilty](../img/compatibilty.png)
+
