@@ -133,3 +133,7 @@ Results:
 ![execution_time](../img/execution_time.png)
 
 We can see that unittest is the fastest to execute.
+
+Choice
+
+Based on the results, I choose unittest because it is the fastest to execute. It also comes with Python, and it is the assertion tool I already chose. I can also say that the size of unittest is nothing because it is already in python.
