@@ -21,6 +21,7 @@ Requirements:
 Criteria:
 - The tool should be able to compare floats with some tolerance (calculating distances HU1)
 - When a test fails, the message should show the expected value and the obtained value
+- The tool should be a part of the python standard library
 
 Tested assertion tool :
 - assert : https://docs.python.org/3.14/reference/simple_stmts.html#the-assert-statement
@@ -78,7 +79,11 @@ Results (tested on 09/12/2026)
 ![assert](../img/assert.png)
 ![unittest](../img/unittest.png)
 
+Choice 
 
+I choose unittest.
+
+Based on the results, `assert` needs try/except and the math library to work correctly. To use `assertpy`, we need to add a package to the project. `unittest` respects all the criteria and comes with Python, meaning that it is always maintained. So my choice is unittest.
 
 ## Framework and test-runner
 
