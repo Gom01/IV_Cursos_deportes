@@ -39,7 +39,11 @@ class RedSenderos:
 
     def _points_recorrido(self, recorrido) -> list[PosicionLV95]:
         tramos = recorrido._tramos_recorrido
-        self._check_tramos(tramos)
+        if not tramos:
+            raise ValueError("A recorrido needs at least one tramo")
+        for tramo in tramos:
+            if tramo not in self._tramos:
+                raise ValueError("All the tramos must be in the network")
 
         points = [self._starting_point(tramos)]
         for tramo in tramos:
@@ -47,13 +51,6 @@ class RedSenderos:
             tramo_points = tramo.points_from(current_position)
             points.extend(tramo_points[1:])
         return points
-
-    def _check_tramos(self, tramos) -> None:
-        if not tramos:
-            raise ValueError("A recorrido needs at least one tramo")
-        for tramo in tramos:
-            if tramo not in self._tramos:
-                raise ValueError("All the tramos must be in the network")
 
     def _starting_point(self, tramos) -> PosicionLV95:
         first_tramo = tramos[0]
