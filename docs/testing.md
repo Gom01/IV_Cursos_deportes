@@ -95,10 +95,10 @@ The test runner and the cli tools and Framework are the same tool in my choices.
 - The tool should be mature (no less than one year)
 - Can group the tests
 - Can be configured to not write its cache in the project directory
+- The compatibility with the choosen tools
 
 ### Criteria
 - The time of execution of the same test should be faster
-- The compatibility with the choosen tools
 
 
 ### List of tests runners
@@ -144,7 +144,7 @@ We can see that unittest is the fastest to execute.
 
 ### Choice
 
-Based on the results, I choose unittest because it is the fastest to execute. It also comes with Python, and it is the assertion tool I already chose. I can also say that the size of unittest is nothing because it is already in python, which is important because I won't need to download and install anything during the ci/cd.
+Based on the results, I choose unittest because it is the fastest to execute. It also comes with Python, and it is the assertion tool I already chose.
 
 ### Real tests
 Based on the Hito 1, I need to test with real data. I chose a route near my hometown, took its tramos from the swisstopo file, and measured the same route on map.geo.admin.ch to be sure that my code is working.
