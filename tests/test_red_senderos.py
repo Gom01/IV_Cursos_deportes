@@ -74,6 +74,15 @@ class TestRedSenderos(unittest.TestCase):
         with self.assertRaises(ValueError):
             RedSenderos(frozenset(), frozenset({tramo}))
 
+    def test_tramo_which_is_not_in_the_network(self):
+        tramo_not_in_network = Tramo((
+            PosicionLV95(3, 4, 500),
+            PosicionLV95(10, 4, 505)
+        ))
+        recorrido = Recorrido((self.tramo1, tramo_not_in_network))
+        with self.assertRaises(ValueError):
+            self.red.distance_recorrido(recorrido)
+
     def test_real_route_de_massongex(self):
         tramo_187402 = Tramo((
             PosicionLV95(2565469.71, 1121417.56, 399.86),
