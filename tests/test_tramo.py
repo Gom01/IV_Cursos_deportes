@@ -1,0 +1,29 @@
+import unittest
+
+from cursodeportes.posicion_lv95 import PosicionLV95
+from cursodeportes.tramo import Tramo
+
+
+class TestTramo(unittest.TestCase):
+
+    def setUp(self):
+        self.a = PosicionLV95(0, 0, 500)
+        self.b = PosicionLV95(3, 4, 510)
+        self.c = PosicionLV95(6, 8, 520)
+        self.tramo = Tramo((self.a, self.b, self.c))
+
+    def test_from_first_point(self):
+        self.assertEqual(self.tramo.points_from(self.a),
+                         [self.a, self.b, self.c])
+
+    def test_from_last_point(self):
+        self.assertEqual(self.tramo.points_from(self.c),
+                         [self.c, self.b, self.a])
+
+    def test_from_middle_point(self):
+        with self.assertRaises(ValueError):
+            self.tramo.points_from(self.b)
+
+    def test_from_outside_point(self):
+        with self.assertRaises(ValueError):
+            self.tramo.points_from(PosicionLV95(100, 100, 500))
