@@ -95,3 +95,27 @@ Muchos corredores y senderistas de toda Suiza tienen la misma necesidad y usan l
 
 - [configuración de GitHub](img/ssh_github.png)
 - [configuración de SSH](img/ssh_test.png)
+
+## Requisitos
+
+Hay que instalarlo una sola vez, fuera del proyecto:
+
+- uv (gestor de dependencias):
+
+  ```bash
+  curl -LsSf https://astral.sh/uv/install.sh | sh
+  ```
+
+## Tareas
+
+```bash
+uv run rr install
+uv run rr test
+uv run rr check
+```
+
+- `uv run rr install`: crea el entorno virtual e instala las dependencias de desarrollo, con las versiones fijadas en `uv.lock`.
+- `uv run rr test`: lanza los tests con unittest, sin crear caché (`-B`).
+- `uv run rr check`: comprueba solo la sintaxis del código, incluidas las entidades del modelo. Compila los ficheros sin ejecutarlos, así que detecta los errores de sintaxis sin lanzar el programa.
+
+- [docs/automatizacion.md](docs/automatizacion.md)

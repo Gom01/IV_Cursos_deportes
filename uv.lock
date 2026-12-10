@@ -1,0 +1,39 @@
+version = 1
+revision = 3
+requires-python = ">=3.14"
+
+[[package]]
+name = "click"
+version = "8.5.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/45/37/edbf1b0707709013c0cf2e8317e03d97ed29bf4cac709fe328904ae92a38/click-8.5.1.tar.gz", hash = "sha256:9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4", size = 399151, upload-time = "2026-11-06T17:37:01.021Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/31/7d/164b7ffc8624fe9efb4221bf9af485d5c1e41b9ae118045d2b6dc5457d8b/click-8.5.1-py3-none-any.whl", hash = "sha256:8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37", size = 126163, upload-time = "2026-11-06T17:36:59.287Z" },
+]
+
+[[package]]
+name = "cursos-deportes"
+version = "0.1.0"
+source = { editable = "." }
+
+[package.dev-dependencies]
+dev = [
+    { name = "pyproject-runner" },
+]
+
+[package.metadata]
+
+[package.metadata.requires-dev]
+dev = [{ name = "pyproject-runner", specifier = ">=0.3.1" }]
+
+[[package]]
+name = "pyproject-runner"
+version = "0.3.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "click" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/3e/4d/332ca1805d64ae3485e3ca4f5b2428145787b33dec31cb0d1341fe446358/pyproject_runner-0.3.1.tar.gz", hash = "sha256:cb8751718a5e2c458e6a4e32a02791d58c0ca42742342396722de8a7c15002dc", size = 81516, upload-time = "2026-11-05T21:26:51.547Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ab/1c/a65d8bfe7a15242848869060a15568aca86abf79ec85905dc7a5e298e515/pyproject_runner-0.3.1-py3-none-any.whl", hash = "sha256:211e45deb43418efb938d428f14e1a9d26c99f73737f4b28a08a16e7beccaa27", size = 23434, upload-time = "2026-11-05T21:26:48.888Z" },
+]
