@@ -87,7 +87,7 @@ Based on the results, `assert` needs try/except and the math library to work cor
 
 ## Framework and test-runner
 
-The test runner and the cli tools and Framework are the same tool in my choices. Which is almost always the case in python
+The test runner and the cli tools and Framework are the same tool in my choices.
 
 ### Requirements
 - Should be compatible with python 3.14
