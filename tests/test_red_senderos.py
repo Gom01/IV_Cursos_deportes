@@ -31,18 +31,32 @@ class TestRedSenderos(unittest.TestCase):
             frozenset({self.tramo1, self.tramo2, self.tramo3})
         )
 
-    def test_distance_is_the_sum_of_the_tramos(self):
+    def test_distance(self):
         recorrido = Recorrido((self.tramo1, self.tramo2, self.tramo3))
         self.assertAlmostEqual(self.red.distance_recorrido(recorrido), 15)
 
-    def test_elevation_gain_only_adds_the_climbs(self):
+    def test_elevation_gain(self):
         recorrido = Recorrido((self.tramo1, self.tramo2, self.tramo3))
         self.assertAlmostEqual(self.red.desnivel_recorrido(recorrido), 20)
 
-    def test_flat_route_has_no_elevation_gain(self):
+    def test_flat_route(self):
         recorrido = Recorrido((self.tramo1,))
         self.assertAlmostEqual(self.red.desnivel_recorrido(recorrido), 0)
 
-    def test_elevation_gain_depends_on_the_direction(self):
+    def test_elevation_gain_direction(self):
         recorrido = Recorrido((self.tramo3, self.tramo2, self.tramo1))
         self.assertAlmostEqual(self.red.desnivel_recorrido(recorrido), 10)
+
+    def test_empty_route(self):
+        recorrido = Recorrido(())
+        with self.assertRaises(ValueError):
+            self.red.distance_recorrido(recorrido)
+
+    def test_connected_tramos(self):
+        recorrido = Recorrido((self.tramo1, self.tramo2))
+        self.assertAlmostEqual(self.red.distance_recorrido(recorrido), 10)
+
+    def test_disconnected_tramos(self):
+        recorrido = Recorrido((self.tramo1, self.tramo3))
+        with self.assertRaises(ValueError):
+            self.red.distance_recorrido(recorrido)
