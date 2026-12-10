@@ -60,3 +60,16 @@ class TestRedSenderos(unittest.TestCase):
         recorrido = Recorrido((self.tramo1, self.tramo3))
         with self.assertRaises(ValueError):
             self.red.distance_recorrido(recorrido)
+
+    def test_tramo_without_point(self):
+        tramo = Tramo((PosicionLV95(0, 0, 500),))
+        with self.assertRaises(ValueError):
+            RedSenderos(frozenset(), frozenset({tramo}))
+
+    def test_point_without_altitude(self):
+        tramo = Tramo((
+            PosicionLV95(9, 12, 510),
+            PosicionLV95(12, 16)
+        ))
+        with self.assertRaises(ValueError):
+            RedSenderos(frozenset(), frozenset({tramo}))
