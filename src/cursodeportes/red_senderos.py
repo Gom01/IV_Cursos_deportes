@@ -45,6 +45,10 @@ class RedSenderos:
 
     def _points_recorrido(self, recorrido) -> list:
         tramos = recorrido._tramos_recorrido
+
+        if not tramos:
+            raise ValueError("A recorrido needs at least one tramo")
+
         points = list(tramos[0]._puntos)
 
         if len(tramos) > 1:
@@ -63,4 +67,8 @@ class RedSenderos:
             elif new_points[-1] == points[-1]:
                 new_points.reverse()
                 points.extend(new_points[1:])
+
+            else:
+                raise ValueError("The tramos of a recorrido must be connected")
+
         return points
