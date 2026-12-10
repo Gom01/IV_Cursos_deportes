@@ -73,3 +73,32 @@ class TestRedSenderos(unittest.TestCase):
         ))
         with self.assertRaises(ValueError):
             RedSenderos(frozenset(), frozenset({tramo}))
+
+    def test_real_route_de_massongex(self):
+        tramo_187402 = Tramo((
+            PosicionLV95(2565469.71, 1121417.56, 399.86),
+            PosicionLV95(2565483.6, 1121428.7, 399.35)
+        ))
+        tramo_187401 = Tramo((
+            PosicionLV95(2565483.6, 1121428.7, 399.35),
+            PosicionLV95(2565491.88, 1121435.38, 399.26),
+            PosicionLV95(2565506.37, 1121447.05, 399.2),
+            PosicionLV95(2565526.69, 1121463.79, 399.1),
+            PosicionLV95(2565545.51, 1121479.41, 399.04)
+        ))
+        tramo_376520 = Tramo((
+            PosicionLV95(2565545.51, 1121479.41, 399.04),
+            PosicionLV95(2565561.5, 1121492.21, 398.99),
+            PosicionLV95(2565569.6, 1121498.98, 399.05),
+            PosicionLV95(2565575.05, 1121503.12, 399.09),
+            PosicionLV95(2565580.32, 1121506.13, 399.13),
+            PosicionLV95(2565590.3, 1121511.02, 399.3),
+            PosicionLV95(2565605.16, 1121517.05, 399.6),
+            PosicionLV95(2565612.84, 1121519.84, 399.73)
+        ))
+        red = RedSenderos(
+            frozenset(),
+            frozenset({tramo_187402, tramo_187401, tramo_376520})
+        )
+        recorrido = Recorrido((tramo_187402, tramo_187401, tramo_376520))
+        self.assertAlmostEqual(red.distance_recorrido(recorrido), 173.20, delta=5)
