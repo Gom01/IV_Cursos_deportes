@@ -155,3 +155,12 @@ A margin of 5 m is accepted, because the measure on the map does not follow exac
 
 I made a screenshot of the measure on map.geo.admin.ch.
 ![real data test](../img/real_test.png)
+
+### F.I.R.S.T.
+I apply the F.I.R.S.T. principles to create all my tests.
+
+- Fast: my tests are fast to run, because, as we saw, they use unittest, which is integrated in Python. Also, I use data which is written directly in the tests, so there is no need to look into a database or something else.
+- Independent: every test recreates a new network (red_senderos) before each test, so no test depends on another one.
+- Repeatable: the tests can be repeated, because they only use data which is written in the tests, so they are deterministic.
+- Self-validating: the assertions decide alone if a test passes or fails. With the name of the test and the assertion, we can easily see which tests don't pass, and why.
+- Timely: the tests were always created before, and then I added the code after (visible in the commits).
