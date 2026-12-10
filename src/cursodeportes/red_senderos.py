@@ -48,6 +48,9 @@ class RedSenderos:
         tramos = recorrido._tramos_recorrido
         if not tramos:
             raise ValueError("A recorrido needs at least one tramo")
+        for tramo in tramos:
+            if tramo not in self._tramos:
+                raise ValueError("All the tramos must be in the network")
 
         points = list(tramos[0]._puntos)
         if len(tramos) > 1:
