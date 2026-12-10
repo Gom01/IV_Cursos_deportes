@@ -145,3 +145,13 @@ We can see that unittest is the fastest to execute.
 ### Choice
 
 Based on the results, I choose unittest because it is the fastest to execute. It also comes with Python, and it is the assertion tool I already chose. I can also say that the size of unittest is nothing because it is already in python, which is important because I won't need to download and install anything during the ci/cd.
+
+### Real tests
+Based on the Hito 1, I need to test with real data. I chose a route near my hometown, took its tramos from the swisstopo file, and measured the same route on map.geo.admin.ch to be sure that my code is working.
+- map.geo.admin.ch: 173.20 m
+- my code: 177.1 m
+
+A margin of 5 m is accepted, because the measure on the map does not follow exactly the points of swisstopo.
+
+I made a screenshot of the measure on map.geo.admin.ch.
+![real data test](../img/real_test.png)
