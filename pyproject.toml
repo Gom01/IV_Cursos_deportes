@@ -1,0 +1,15 @@
+[project]
+name = "cursos-deportes"
+version = "0.1.0"
+requires-python = ">=3.14"
+
+[dependency-groups]
+dev = [
+    "pyproject-runner>=0.3.1",
+    "pytest",
+]
+
+[tool.pyproject-runner.tasks]
+install = "uv sync"
+check = "python -m compileall -q src"
+test = "pytest"
