@@ -121,10 +121,16 @@ To compare these tools, I will measure:
 
 ### 3.3 Tools studied
 
+My research was based on these websites:
+- https://learn.scientific-python.org/development/guides/tasks/
+- https://cookiecutter-robust-python.readthedocs.io/en/latest/topics/12_task-automation.html
+- https://github.com/astral-sh/uv/issues/5903
+
+Most of the tools were external tools (Make, just, Task), or they had their own files (Invoke with `tasks.py`, nox with `noxfile.py`). Tox creates its own environments, and others are not stable (uvtask, uv-script, Taskipy). 
+Only Poe the Poet and pyproject-runner meet all my requirements.
+
 - Poe the Poet: https://poethepoet.natn.io/
 - pyproject-runner: https://pypi.org/project/pyproject-runner/
-
-List of task tools for uv: https://github.com/astral-sh/uv/issues/5903
 
 ### 3.4 Test scenario
 
