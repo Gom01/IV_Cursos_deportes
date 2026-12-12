@@ -71,7 +71,7 @@ For example, I use it like this with uv:
 
 ### 2.5 Results
 
-Measurements from 2/4 December 2026 (hyperfine, 10 runs, mean ± standard deviation):
+Measurements from 2 to 8 December 2026 (mean ± standard deviation):
 
 - uv 0.13.12: installation time 4.97 s ± 0.52 s, command execution time 0.122 s ± 0.021 s, size 38 MB
 - PDM 2.29.8: installation time 36.44 s ± 2.23 s, command execution time 0.940 s ± 0.065 s, size 81 MB
@@ -151,7 +151,7 @@ Conditions:
 - same computer, same network, all tools on the same day;
 - Hyperfine version 2.0.0 for the benchmarking;
 - WSL (Ubuntu 26.04.1) with Python 3.14.4;
-- the project has one minimal test.
+- the project has one minimal test, created only for the measurements, because without any test pytest returns an error.
 
 #### Script
 
@@ -162,7 +162,7 @@ hyperfine --runs 20 --prepare 'uv remove --dev <package_name>; uv cache clean' '
 hyperfine --warmup 3 --runs 20 'uv run --no-sync poe test' 'uv run --no-sync rr test'
 ```
 
-For each tool, I launch both commands.
+I measure the installation of each tool separately, and the task of both tools together.
 
 ### 3.5 Results
 
