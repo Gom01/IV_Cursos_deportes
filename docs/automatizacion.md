@@ -47,7 +47,8 @@ Conditions:
 - WSL (Ubuntu 26.04.1) with Python 3.14.4, because CI and containers will run on Linux
 - I use hyperfine v2.0.0
 - each measurement is repeated 10 times
-- before each try, I delete the tool and the cache (only for the tool installation)
+- Before each installation of the tool, I need to empty the cache, because the next installation will be advantaged by it, and also uninstall the tool. I do it because in the CI/CD the container or the CI will always be new.
+
 
 #### Script
 
