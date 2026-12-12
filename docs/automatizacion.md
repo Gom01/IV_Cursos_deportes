@@ -108,7 +108,7 @@ The task manager should follow the standards and best practices of Python. The P
 
 ### 3.1 Requirements
 
-- The task manager should work with uv. So it must be installed with `uv add --dev` and run with `uv run`, because I chose uv in part 2.
+- The task manager should work with uv, because it is the choice of my part 2, it must be installed with `uv add --dev` and run with `uv run`. Meaning that I will have a fixed version of my tool in the lockfile (better for reproducibility) and it can be installed easily with the project. For this reason, I'm not considering other external tools (like make or just).
 - Precise commands: I can launch only one task, without running the others.
 - I want my task manager to be stable and still updatedand (last version less than one year)
 - I will only use a tool which can put its tasks inside the `pyproject.toml`.
