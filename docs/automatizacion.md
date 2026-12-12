@@ -46,7 +46,7 @@ Conditions:
 - same computer, same network
 - WSL (Ubuntu 26.04.1) with Python 3.14.4, because CI and containers will run on Linux
 - I use hyperfine v2.0.0
-- each measurement is repeated 10 times
+- Each measurement of the installation of the tool is repeated 10 times (default of hyperfine) and each measurement of the execution is repeated 20 times with 3 warm-up runs. There is only one measurement for the size.
 - Before each installation of the tool, I need to empty the cache, because the next installation will be advantaged by it, and also uninstall the tool. I do it because in the CI/CD the container or the CI will always be new.
 
 
