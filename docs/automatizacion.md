@@ -19,7 +19,7 @@ The tools I need should follow the Python standards and the best practices, beca
 
 ### 2.2 Criteria
 
-I will measure the installation time of the tool, and also the execution time of a command, because I will use it very often, both by me and in CI/CD. According to the course guide, these tools will be used in objectives 5 and 6 (containers and continuous integration), where "installation and execution speed is essential". In those cases, everything is often reinstalled every time.
+I will measure the installation time of the tool, and also the execution time of a command, more precisely, I will measure `<tool> run`, because I will use it very often, both by me and in CI/CD. According to the course guide, these tools will be used in objectives 5 and 6 (containers and continuous integration), where "installation and execution speed is essential". In those cases, everything is often reinstalled every time.
 Also the size of the tools is an important criterion, because during the CI/CD the tool will be downloaded and then installed on an empty machine. So the lighter the tool is, the better it is. My code has no dependencies.
 
 ### 2.3 Tools studied
@@ -55,7 +55,7 @@ Conditions:
 ```bash
 ## Installation of the tool
 hyperfine --shell=default --prepare 'chmod -R u+w ~/.cache; rm -rf ~/.cache <tool_files>' '<install_command>'
-## Execution of the tool
+## Time for launching a command with the dependency manager
 hyperfine --warmup 3 --runs 20 '<tool> run python -m compileall -q src'
 ## Measuring of the size
 du -shc <tool_files>
