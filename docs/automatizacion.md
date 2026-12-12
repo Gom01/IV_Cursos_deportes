@@ -15,7 +15,7 @@ The tools I need should follow the Python standards and the best practices, beca
 	- https://packaging.python.org/en/latest/flow/
 	- https://packaging.python.org/en/latest/guides/writing-pyproject-toml/
 
-All the tools that I will use are reproducible, because they all use a lock file (`uv.lock`, `pdm.lock`, `poetry.lock`, `pylock.toml`). 
+- All the tools I test are reproducible because they use a lockfile. They can also export, or use, the standard lockfile of Python, `pylock.toml` ([PEP 751](https://peps.python.org/pep-0751/)). So I can easily change my tool if needed.
 
 ### 2.2 Criteria
 
