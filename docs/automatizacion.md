@@ -56,7 +56,7 @@ Conditions:
 ## Installation of the tool
 hyperfine --shell=default --prepare 'chmod -R u+w ~/.cache; rm -rf ~/.cache <tool_files>' '<install_command>'
 ## Time for launching a command with the dependency manager
-hyperfine --warmup 3 --runs 20 '<tool> run python -m compileall -q src'
+hyperfine --warmup 3 --runs 20 '<tool> run python -c pass'
 ## Measuring of the size
 du -shc <tool_files>
 ```
@@ -65,18 +65,18 @@ For example, I use it like this with uv:
 
 `hyperfine --shell=default --prepare 'chmod -R u+w ~/.cache; rm -rf ~/.cache ~/.local/bin/uv' 'curl -LsSf https://astral.sh/uv/install.sh | sh'`
 
-`hyperfine --warmup 3 --runs 20 'uv run python -m compileall -q src'`
+`hyperfine --warmup 3 --runs 20 'uv run python -c pass'`
 
 `du -shc ~/.local/bin/uv ~/.local/bin/uvx`
 
 ### 2.5 Results
 
-Measurements from 2 to 8 December 2026 (mean ± standard deviation):
+Measurements from 2 to 15 December 2026 (mean ± standard deviation):
 
-- uv 0.13.12: installation time 4.97 s ± 0.52 s, command execution time 0.122 s ± 0.021 s, size 38 MB
-- PDM 2.29.8: installation time 36.44 s ± 2.23 s, command execution time 0.940 s ± 0.065 s, size 81 MB
-- Poetry 2.5.2: installation time 47.38 s ± 6.55 s, command execution time 1.061 s ± 0.096 s, size 125 MB
-- Hatch 1.18.2: installation time 17.06 s ± 2.56 s, command execution time 0.409 s ± 0.041 s, size 173 MB
+- uv 0.13.12: installation time 4.97 s ± 0.52 s, command execution time 0.074 s ± 0.022 s, size 38 MB
+- PDM 2.29.8: installation time 36.44 s ± 2.23 s, command execution time 0.908 s ± 0.094 s, size 81 MB
+- Poetry 2.5.2: installation time 47.38 s ± 6.55 s, command execution time 0.960 s ± 0.088 s, size 125 MB
+- Hatch 1.18.2: installation time 17.06 s ± 2.56 s, command execution time 0.340 s ± 0.043 s, size 173 MB
 
 Screenshots of the measurements:
 
@@ -100,7 +100,7 @@ Screenshots of the measurements:
 
 ### 2.6 Choice
 
-Based on the tests, we can see that uv is the fastest by far, 4.97 s to install the tool. It is also the fastest to run commands (0.122 s). The size of this tool is also smaller than the others (38 MB). That is why I choose uv.
+Based on the tests, we can see that uv is the fastest by far, 4.97 s to install the tool. It is also the fastest to run commands (0.074 s). The size of this tool is also smaller than the others (38 MB). That is why I choose uv.
 
 ## 3. The task manager
 
