@@ -36,16 +36,6 @@ class RedSenderos:
         return desnivel
 
     def _points_recorrido(self, recorrido) -> list[PosicionLV95]:
-        tramos = recorrido._tramos_recorrido
-        if not tramos:
-            raise ValueError("A recorrido needs at least one tramo")
-        for tramo in tramos:
-            if tramo not in self._tramos:
-                raise ValueError("All the tramos must be in the network")
-
-        points = [recorrido._inicio]
-        for tramo in tramos:
-            current_position = points[-1]
-            tramo_points = tramo.points_from(current_position)
-            points.extend(tramo_points[1:])
-        return points
+        if not recorrido.uses_only(self._tramos):
+            raise ValueError("All the tramos must be in the network")
+        return recorrido.points()
