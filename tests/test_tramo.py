@@ -27,3 +27,13 @@ class TestTramo(unittest.TestCase):
     def test_from_outside_point(self):
         with self.assertRaises(ValueError):
             self.tramo.points_from(PosicionLV95(100, 100, 500))
+
+    def test_usable_tramo(self):
+        self.assertTrue(self.tramo.is_usable())
+
+    def test_tramo_with_only_one_point_is_not_usable(self):
+        self.assertFalse(Tramo((self.a,)).is_usable())
+
+    def test_tramo_with_a_point_without_altitude_is_not_usable(self):
+        tramo = Tramo((self.a, PosicionLV95(3, 4)))
+        self.assertFalse(tramo.is_usable())
