@@ -17,11 +17,9 @@ class RedSenderos:
 
     def __post_init__(self):
         for tramo in self._tramos:
-            if len(tramo._puntos) < MIN_PUNTOS_TRAMO:
-                raise ValueError("A tramo needs at least two points")
-            for point in tramo._puntos:
-                if point._altitud is None:
-                    raise ValueError("All the points need an altitude")
+            if not tramo.is_usable():
+                raise ValueError("A tramo needs at least two points, "
+                                 "all with an altitude")
 
     def distance_recorrido(self, recorrido) -> float:
         distance = 0.0

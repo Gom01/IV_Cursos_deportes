@@ -16,3 +16,11 @@ class Tramo:
         if self._puntos[-1] == start:
             return list(reversed(self._puntos))
         raise ValueError("The tramo does not start or end at this point")
+
+    def is_usable(self) -> bool:
+        if len(self._puntos) < MIN_PUNTOS_TRAMO:
+            return False
+        for point in self._puntos:
+            if not point.has_altitude():
+                return False
+        return True

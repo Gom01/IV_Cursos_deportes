@@ -14,3 +14,6 @@ class PosicionLV95:
 
     def climb_to(self, other: "PosicionLV95") -> float:
         return max(0.0, other._altitud - self._altitud)
+
+    def has_altitude(self) -> bool:
+        return self._altitud is not None
