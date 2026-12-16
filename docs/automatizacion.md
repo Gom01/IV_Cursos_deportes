@@ -2,25 +2,24 @@
 
 ## 1. Goal
 
-For my project I need to find a task manager and a dependency manager (Python 3.14).
+For my project I need to find a task manager and a dependency manager.
 
 ## 2. The dependency manager
 
 ### 2.1 Requirements
 
-The tools I need should follow the Python standards and the best practices, because it's the language I'm using for my project. As the course guide says: "If there is a standard, you first have to know it; then you simply have to follow it and adapt the rest of the criteria to it."
+The tools I need should follow the Python standards and the best practices.
 
 - The Python standard for describing a project is the `pyproject.toml` file.
 - Dependencies go in `[project]` (PEP 621) and development dependencies in `[dependency-groups]` (PEP 735).
 	- https://packaging.python.org/en/latest/flow/
 	- https://packaging.python.org/en/latest/guides/writing-pyproject-toml/
 
-- All the tools I test are reproducible because they use a lockfile. They can also export, or use, the standard lockfile of Python, `pylock.toml` ([PEP 751](https://peps.python.org/pep-0751/)). So I can easily change my tool if needed.
+- The installation of my project is reproducible because all the tools I test use a lockfile. They can also export, or use, the standard lockfile of Python, `pylock.toml` ([PEP 751](https://peps.python.org/pep-0751/)). So I can easily change my tool if needed.
 
 ### 2.2 Criteria
 
-I will measure the installation time of the tool, and also the execution time of a command, more precisely, I will measure `<tool> run`, because I will use it very often, both by me and in CI/CD. According to the course guide, these tools will be used in objectives 5 and 6 (containers and continuous integration), where "installation and execution speed is essential". In those cases, everything is often reinstalled every time.
-Also the size of the tools is an important criterion, because during the CI/CD the tool will be downloaded and then installed on an empty machine. So the lighter the tool is, the better it is. My code has no dependencies.
+I will measure the installation time of the tool, and also the time of installation of the dependencies from the lockfile (`uv sync`, `pdm install`, `poetry install`, `hatch env create`), because it is done very often, both by me and in CI/CD. According to the course guide, these tools will be used in objectives 5 and 6 (containers and continuous integration), where "installation and execution speed is essential". In those cases, everything is often reinstalled every time.
 
 ### 2.3 Tools studied
 
@@ -35,7 +34,7 @@ I took the list from the official Python guide: https://packaging.python.org/en/
 
 I use Hyperfine for my tests, because it repeats the measurements and computes statistics on the results (mean and standard deviation). It allows me to be more precise in my tests.
 
-For each tool, I measure the time to install it, with the command given on its official website and also the time to execute a command. I measure also the size of the tool:
+For each tool, I measure the time to install it, with the command given on its official website, and also the time to install the dependencies of the project from the lockfile:
 
 - uv: `curl -LsSf https://astral.sh/uv/install.sh | sh`
 - Poetry: `curl -sSL https://install.python-poetry.org | python3 -`
@@ -46,8 +45,9 @@ Conditions:
 - same computer, same network
 - WSL (Ubuntu 26.04.1) with Python 3.14.4, because CI and containers will run on Linux
 - I use hyperfine v2.0.0
-- Each measurement of the installation of the tool is repeated 10 times (default of hyperfine) and each measurement of the execution is repeated 20 times with 3 warm-up runs. There is only one measurement for the size.
+- Each measurement of the installation of the tool is repeated 10 times (default of hyperfine) and each measurement of the installation of the dependencies is repeated 10 times.
 - Before each installation of the tool, I need to empty the cache, because the next installation will be advantaged by it, and also uninstall the tool. I do it because in the CI/CD the container or the CI will always be new.
+- Before each installation of the dependencies, I delete the `.venv` and the cache of the tool, but I keep the lockfile, because in the CI/CD the lockfile is already in the repository.
 
 
 #### Script
@@ -55,28 +55,24 @@ Conditions:
 ```bash
 ## Installation of the tool
 hyperfine --shell=default --prepare 'chmod -R u+w ~/.cache; rm -rf ~/.cache <tool_files>' '<install_command>'
-## Time for launching a command with the dependency manager
-hyperfine --warmup 3 --runs 20 '<tool> run python -c pass'
-## Measuring of the size
-du -shc <tool_files>
+## Installation of the dependencies from the lockfile
+hyperfine --prepare 'rm -rf .venv <tool_cache>' '<sync_command>'
 ```
 
 For example, I use it like this with uv:
 
 `hyperfine --shell=default --prepare 'chmod -R u+w ~/.cache; rm -rf ~/.cache ~/.local/bin/uv' 'curl -LsSf https://astral.sh/uv/install.sh | sh'`
 
-`hyperfine --warmup 3 --runs 20 'uv run python -c pass'`
-
-`du -shc ~/.local/bin/uv ~/.local/bin/uvx`
+`hyperfine --prepare 'rm -rf .venv ~/.cache/uv' 'uv sync'`
 
 ### 2.5 Results
 
-Measurements from 2 to 15 December 2026 (mean ± standard deviation):
+Measurements from 2 to 16 December 2026 (mean ± standard deviation):
 
-- uv 0.13.12: installation time 4.97 s ± 0.52 s, command execution time 0.074 s ± 0.022 s, size 38 MB
-- PDM 2.29.8: installation time 36.44 s ± 2.23 s, command execution time 0.908 s ± 0.094 s, size 81 MB
-- Poetry 2.5.2: installation time 47.38 s ± 6.55 s, command execution time 0.960 s ± 0.088 s, size 125 MB
-- Hatch 1.18.2: installation time 17.06 s ± 2.56 s, command execution time 0.340 s ± 0.043 s, size 173 MB
+- uv 0.13.12: installation time 4.97 s ± 0.52 s, dependencies installation time 2.079 s ± 0.548 s
+- PDM 2.29.8: installation time 36.44 s ± 2.23 s, dependencies installation time 12.186 s ± 1.702 s
+- Poetry 2.5.2: installation time 47.38 s ± 6.55 s, dependencies installation time 14.620 s ± 6.428 s
+- Hatch 1.18.2: installation time 17.06 s ± 2.56 s, dependencies installation time 6.028 s ± 0.872 s
 
 Screenshots of the measurements:
 
@@ -92,15 +88,13 @@ Screenshots of the measurements:
 #### 2.5.4 Hatch
 ![Hatch](../img/hatch.png)
 
-#### 2.5.5 Command execution time
-![Command](../img/command.png)
+#### 2.5.5 Dependencies
+![Dependencies](../img/dependency.png)
 
-#### 2.5.6 Size of the tool
-![Size](../img/size.png)
 
 ### 2.6 Choice
 
-Based on the tests, we can see that uv is the fastest by far, 4.97 s to install the tool. It is also the fastest to run commands (0.074 s). The size of this tool is also smaller than the others (38 MB). That is why I choose uv.
+Based on the tests, we can see that uv is the fastest by far, 4.97 s to install the tool. It is also the fastest to install the dependencies of the project (2.079 s). That is why I choose uv.
 
 ## 3. The task manager
 
@@ -110,13 +104,13 @@ The task manager should follow the standards and best practices of Python. The P
 
 - The task manager should work with uv, because it is the choice of my part 2, it must be installed with `uv add --dev` and run with `uv run`. Meaning that I will have a fixed version of my tool in the lockfile (better for reproducibility) and it can be installed easily with the project. For this reason, I'm not considering other external tools (like make or just).
 - Precise commands: I can launch only one task, without running the others.
-- I want my task manager to be stable and still updatedand (last version less than one year)
+- I want my task manager to be stable and still updated (last version less than one year)
 - I will only use a tool which can put its tasks inside the `pyproject.toml`.
 
 ### 3.2 Criteria
 
 To compare these tools, I will measure:
-- The installation time of the task manager.
+- The installation time of the task manager, because it is a development dependency, so it is installed again with the other dependencies in every CI run.
 - The execution time of a task, so I can find which one is the fastest. The task is run much more often than the installation, both by me and in CI.
 
 ### 3.3 Tools studied
@@ -126,7 +120,7 @@ My research was based on these websites:
 - https://cookiecutter-robust-python.readthedocs.io/en/latest/topics/12_task-automation.html
 - https://github.com/astral-sh/uv/issues/5903
 
-Most of the tools were external tools (Make, just, Task), or they had their own files (Invoke with `tasks.py`, nox with `noxfile.py`). Tox creates its own environments, and others are not stable (uvtask, uv-script, Taskipy). 
+Most of the tools were external tools (Make, just, Task), or they had their own files (Invoke with `tasks.py`, nox with `noxfile.py`). Tox creates its own environments, and others are not stable (uvtask, uv-script, Taskipy).
 Only Poe the Poet and pyproject-runner meet all my requirements.
 
 - Poe the Poet: https://poethepoet.natn.io/
@@ -134,7 +128,7 @@ Only Poe the Poet and pyproject-runner meet all my requirements.
 
 ### 3.4 Test scenario
 
-For each tool, I measure it's installation time, then I measure the time it takes to launch a task.
+For each tool, I measure its installation time, then I measure the time it takes to launch a task.
 
 Test 1
 - I start from a clean copy of the project.
@@ -150,7 +144,7 @@ Test 2
 Conditions:
 - same computer, same network, all tools on the same day;
 - Hyperfine version 2.0.0 for the benchmarking;
-- WSL (Ubuntu 26.04.1) with Python 3.14.4;
+- WSL (Ubuntu 26.04.1);
 - the project has one minimal test, created only for the measurements, because without any test pytest returns an error.
 
 #### Script
