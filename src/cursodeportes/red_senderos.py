@@ -28,7 +28,7 @@ class RedSenderos:
         desnivel = 0.0
         points = self._points_recorrido(recorrido)
         for i in range(len(points) - 1):
-            desnivel += points[i].climb_to(points[i + 1])
+            desnivel += points[i].elevation_gain_to(points[i + 1])
         return desnivel
 
     def _points_recorrido(self, recorrido: Recorrido) -> list[PosicionLV95]:

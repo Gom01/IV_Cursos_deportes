@@ -32,58 +32,39 @@ class TestRedSenderos(unittest.TestCase):
             frozenset({self.tramo1, self.tramo2, self.tramo3})
         )
 
-    def test_distance(self):
+    def test_value_of_distance_of_recorrido(self):
         recorrido = Recorrido((self.tramo1, self.tramo2, self.tramo3),
                               self.inicio)
         self.assertAlmostEqual(self.red.distance_recorrido(recorrido), 15)
 
-    def test_elevation_gain(self):
+    def test_value_of_elevation_gain_of_recorrido(self):
         recorrido = Recorrido((self.tramo1, self.tramo2, self.tramo3),
                               self.inicio)
         self.assertAlmostEqual(self.red.desnivel_recorrido(recorrido), 20)
 
-    def test_flat_route(self):
-        recorrido = Recorrido((self.tramo1,), self.inicio)
-        self.assertAlmostEqual(self.red.desnivel_recorrido(recorrido), 0)
-
-    def test_elevation_gain_direction(self):
+    def test_value_of_elevation_gain_of_recorrido_in_reverse(self):
         recorrido = Recorrido((self.tramo3, self.tramo2, self.tramo1),
                               PosicionLV95(9, 12, 510))
         self.assertAlmostEqual(self.red.desnivel_recorrido(recorrido), 10)
 
-    def test_one_tramo_uphill(self):
+    def test_value_of_elevation_gain_of_flat_recorrido(self):
+        recorrido = Recorrido((self.tramo1,), self.inicio)
+        self.assertAlmostEqual(self.red.desnivel_recorrido(recorrido), 0)
+
+    def test_elevation_gain_of_one_tramo_from_the_bottom(self):
         recorrido = Recorrido((self.tramo2,), PosicionLV95(3, 4, 500))
         self.assertAlmostEqual(self.red.desnivel_recorrido(recorrido), 20)
 
-    def test_one_tramo_downhill(self):
+    def test_elevation_gain_of_one_tramo_from_the_top(self):
         recorrido = Recorrido((self.tramo2,), PosicionLV95(6, 8, 520))
         self.assertAlmostEqual(self.red.desnivel_recorrido(recorrido), 0)
 
-    def test_start_not_at_an_end_of_the_first_tramo(self):
-        recorrido = Recorrido((self.tramo1,), PosicionLV95(9, 12, 510))
-        with self.assertRaises(ValueError):
-            self.red.distance_recorrido(recorrido)
-
-    def test_empty_route(self):
-        recorrido = Recorrido((), self.inicio)
-        with self.assertRaises(ValueError):
-            self.red.distance_recorrido(recorrido)
-
-    def test_connected_tramos(self):
-        recorrido = Recorrido((self.tramo1, self.tramo2), self.inicio)
-        self.assertAlmostEqual(self.red.distance_recorrido(recorrido), 10)
-
-    def test_disconnected_tramos(self):
-        recorrido = Recorrido((self.tramo1, self.tramo3), self.inicio)
-        with self.assertRaises(ValueError):
-            self.red.distance_recorrido(recorrido)
-
-    def test_tramo_with_only_one_point(self):
+    def test_network_refuses_tramo_with_only_one_point(self):
         tramo = Tramo((PosicionLV95(0, 0, 500),))
         with self.assertRaises(ValueError):
             RedSenderos(frozenset(), frozenset({tramo}))
 
-    def test_point_without_altitude(self):
+    def test_network_refuses_tramo_with_a_point_without_altitude(self):
         tramo = Tramo((
             PosicionLV95(9, 12, 510),
             PosicionLV95(12, 16)
@@ -91,7 +72,7 @@ class TestRedSenderos(unittest.TestCase):
         with self.assertRaises(ValueError):
             RedSenderos(frozenset(), frozenset({tramo}))
 
-    def test_tramo_which_is_not_in_the_network(self):
+    def test_network_refuses_tramo_which_is_not_in_the_network(self):
         tramo_not_in_network = Tramo((
             PosicionLV95(3, 4, 500),
             PosicionLV95(10, 4, 505)

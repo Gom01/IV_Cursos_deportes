@@ -15,34 +15,34 @@ class TestRecorrido(unittest.TestCase):
         self.tramo2 = Tramo((self.b, self.c))
         self.tramo3 = Tramo((self.c, PosicionLV95(9, 12, 510)))
 
-    def test_points_from_the_start(self):
+    def test_points_in_order_from_the_start(self):
         recorrido = Recorrido((self.tramo1, self.tramo2), self.a)
         self.assertEqual(recorrido.points(), [self.a, self.b, self.c])
 
-    def test_points_in_the_other_direction(self):
+    def test_points_reversed_from_the_end(self):
         recorrido = Recorrido((self.tramo2, self.tramo1), self.c)
         self.assertEqual(recorrido.points(), [self.c, self.b, self.a])
 
-    def test_empty_recorrido(self):
+    def test_refuses_empty_recorrido(self):
         recorrido = Recorrido((), self.a)
         with self.assertRaises(ValueError):
             recorrido.points()
 
-    def test_uses_only_given_tramos(self):
+    def test_uses_only_tramos_of_the_list(self):
         recorrido = Recorrido((self.tramo1, self.tramo2), self.a)
         self.assertTrue(recorrido.uses_only(
             frozenset({self.tramo1, self.tramo2})))
 
-    def test_uses_a_tramo_not_given(self):
+    def test_uses_a_tramo_outside_the_list(self):
         recorrido = Recorrido((self.tramo1, self.tramo2), self.a)
         self.assertFalse(recorrido.uses_only(frozenset({self.tramo1})))
 
-    def test_disconnected_tramos(self):
+    def test_refuses_disconnected_tramos(self):
         recorrido = Recorrido((self.tramo1, self.tramo3), self.a)
         with self.assertRaises(ValueError):
             recorrido.points()
 
-    def test_start_not_at_an_end_of_the_first_tramo(self):
+    def test_refuses_start_not_at_an_end_of_the_first_tramo(self):
         recorrido = Recorrido((self.tramo1,), self.c)
         with self.assertRaises(ValueError):
             recorrido.points()

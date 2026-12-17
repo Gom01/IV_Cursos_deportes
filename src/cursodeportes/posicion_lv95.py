@@ -12,7 +12,7 @@ class PosicionLV95:
         return math.dist((self._lv95_east, self._lv95_north),
                          (other._lv95_east, other._lv95_north))
 
-    def climb_to(self, other: "PosicionLV95") -> float:
+    def elevation_gain_to(self, other: "PosicionLV95") -> float:
         return max(0.0, other._altitud - self._altitud)
 
     def has_altitude(self) -> bool:
