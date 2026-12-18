@@ -24,9 +24,8 @@ class TestRecorrido(unittest.TestCase):
         self.assertEqual(recorrido.points(), [self.c, self.b, self.a])
 
     def test_refuses_empty_recorrido(self):
-        recorrido = Recorrido((), self.a)
         with self.assertRaises(ValueError):
-            recorrido.points()
+            Recorrido((), self.a)
 
     def test_uses_only_tramos_of_the_list(self):
         recorrido = Recorrido((self.tramo1, self.tramo2), self.a)
@@ -38,11 +37,9 @@ class TestRecorrido(unittest.TestCase):
         self.assertFalse(recorrido.uses_only(frozenset({self.tramo1})))
 
     def test_refuses_disconnected_tramos(self):
-        recorrido = Recorrido((self.tramo1, self.tramo3), self.a)
         with self.assertRaises(ValueError):
-            recorrido.points()
+            Recorrido((self.tramo1, self.tramo3), self.a)
 
     def test_refuses_start_not_at_an_end_of_the_first_tramo(self):
-        recorrido = Recorrido((self.tramo1,), self.c)
         with self.assertRaises(ValueError):
-            recorrido.points()
+            Recorrido((self.tramo1,), self.c)
