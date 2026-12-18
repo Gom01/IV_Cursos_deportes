@@ -8,6 +8,9 @@ class Recorrido:
     _tramos_recorrido: tuple[Tramo, ...]
     _inicio: PosicionLV95
 
+    def __post_init__(self) -> None:
+        self.points()
+
     def points(self) -> list[PosicionLV95]:
         if not self._tramos_recorrido:
             raise ValueError("A recorrido needs at least one tramo")
