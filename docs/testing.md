@@ -87,13 +87,10 @@ Based on the results, `assert` doesn't meet the second criterion because when a 
 
 So both `unittest` and `assertpy` meet the two criteria. However, in the next step we need to find a framework. `unittest` is a framework which already has its own assertions, but for `assertpy` I need to look for a new tool. So `assertpy` adds no value compared to `unittest`. That's why my choice is unittest.
 
-## Framework
 
-Based on my choice for the assertion tool, I will choose unittest as the framework, because the assertion methods (`assertEqual`, `assertRaises`...) belong to the class `TestCase`, which comes from unittest.
+## Test-runner and Framework
 
-Source: https://docs.python.org/3/library/unittest.html
-
-## Test-runner
+Based on my choice for the assertion tool, I need a framework which can run tests written with `TestCase`, the class of unittest.
 
 ### Requirements
 - It should still be maintained (one year max)
