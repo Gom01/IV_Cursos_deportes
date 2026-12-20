@@ -106,15 +106,18 @@ hyperfine --warmup 3 --runs 20 \
 
 ## Results (20.12.2026)
 
-- `python:latest`: 1.508 s ± 0.111
-- `debian:stable-slim`: 1.645 s ± 0.154
-- `ubuntu:latest`: 1.665 s ± 0.197
-- `python:3-slim`: 1.678 s ± 0.097
-- `ghcr.io/astral-sh/uv:debian-slim`: 1.807 s ± 0.110
-- `python:alpine`: 2.026 s ± 0.295
-- `alpine:latest`: 2.198 s ± 0.148
-- `ghcr.io/astral-sh/uv:alpine`: 2.455 s ± 0.213
+Mean wall time ± standard deviation, and compressed size:
+
+- `python:latest`: 1.508 s ± 0.111, 439 MB
+- `debian:stable-slim`: 1.645 s ± 0.154, 83.5 MB
+- `ubuntu:latest`: 1.665 s ± 0.197, 95.7 MB
+- `python:3-slim`: 1.678 s ± 0.097, 63.9 MB
+- `ghcr.io/astral-sh/uv:debian-slim`: 1.807 s ± 0.110, 84.1 MB
+- `python:alpine`: 2.026 s ± 0.295, 39.3 MB
+- `alpine:latest`: 2.198 s ± 0.148, 50.7 MB
+- `ghcr.io/astral-sh/uv:alpine`: 2.455 s ± 0.213, 51.5 MB
 
 ![hyperfine](../img/container.png)
+![size](../img/size.png)
 
 ## Conclusion
