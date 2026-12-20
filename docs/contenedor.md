@@ -1,0 +1,120 @@
+# Objective 5 - Choosing a base image
+
+Related to issue #48
+
+In Objective 5, I need to find a base image to create a reproducible testing environment for my project.
+
+## What the project uses
+- Python (language)
+- uv (dependency and tool manager)
+
+## Ways of creating the image
+I saw different ways to create images in my specific case. 
+- Use a Python image and install uv
+- Use a uv image and install Python
+- Use a minimal Linux image and install uv and Python
+
+## Requirements
+- Supports the latest Python version
+- Is maintained (updated during the last year at least)
+
+## Criteria
+- Size of the final image: it will be taken into account because it will be downloaded every time the integration service uses it.
+- Performance: I will measure the time to launch the tests with the given command, because it will be used every time.
+
+## Search (20.12.2026)
+
+### uv images
+
+Source: https://docs.astral.sh/uv/guides/integration/docker/#getting-started
+
+- `ghcr.io/astral-sh/uv:debian-slim`
+- `ghcr.io/astral-sh/uv:alpine`
+
+### Python images
+
+Sources:
+- https://hub.docker.com/_/python
+- https://devguide.python.org/versions/
+
+Images:
+- `python:latest`
+- `python:3-slim`
+- `python:alpine`
+
+### Minimal Linux images
+
+Sources:
+- https://hub.docker.com/_/debian
+- https://www.debian.org/releases/
+- https://hub.docker.com/_/ubuntu
+- https://ubuntu.com/about/release-cycle
+- https://hub.docker.com/_/alpine
+- https://alpinelinux.org/releases/
+
+Images:
+- `debian:stable-slim`
+- `ubuntu:latest`
+- `alpine:latest`
+
+### Selection of the image
+
+To choose these images, I checked that they meet all the requirements. The image must have an OS with a shell, so that I can install Python and run the tests.
+I only kept stable images. Also, they are Docker Official Images or images made by the uv maintainers.
+I also only kept images with a tag that always gives the latest version (for example `python:3-slim` or `alpine:latest`).
+
+Other source: https://devopscycle.com/blog/how-do-you-choose-a-docker-base-image/
+
+## Dockerfile
+
+Example of the Dockerfile with the latest Alpine image:
+
+```dockerfile
+FROM alpine:latest
+
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /bin/
+
+RUN adduser -D -H unprivileged
+
+ENV UV_PROJECT_ENVIRONMENT=/app/.venv
+ENV UV_PYTHON_INSTALL_DIR=/app/python
+ENV PYTHONPATH=/app/test/src
+ENV UV_NO_CACHE=1
+
+COPY --chown=unprivileged pyproject.toml uv.lock /app/
+USER unprivileged
+
+RUN uv sync --locked --no-install-project --project /app/
+
+WORKDIR /app/test
+ENTRYPOINT ["uv", "run", "--no-sync", "rr", "test"]
+```
+
+## Testing
+
+For each image I chose, I will:
+1. Create the complete Dockerfile, containing the base image, uv and Python.
+2. Measure the size of the final image.
+3. Measure the performance of the image, meaning I will launch the command and measure the time it takes. ```docker run -u 1001 -t -v `pwd`:/app/test [nick-estudiante]/[nombre-del-repo]```
+
+### Script:
+I'm measuring the time with hyperfine.
+```bash
+hyperfine --warmup 3 --runs 20 \
+  "docker run -u 1001 -t -v `pwd`:/app/test test-python-latest"
+```
+
+## Results
+
+- `ghcr.io/astral-sh/uv:debian-slim`
+- `ghcr.io/astral-sh/uv:alpine`
+- `python:latest`
+- `python:3-slim`
+- `python:alpine`
+- `debian:stable-slim`
+- `ubuntu:latest`
+- `alpine:latest`
+
+![hyperfine](../img/containers.png)
+
+## Conclusion
