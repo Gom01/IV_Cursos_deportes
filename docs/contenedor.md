@@ -121,3 +121,4 @@ Mean wall time ± standard deviation, and compressed size:
 ![size](../img/size.png)
 
 ## Conclusion
+Based on the results, we can see that the glibc-based images have almost the same execution time, around 1.6 s. For the size, we see that `python:3-slim` (63.9 MB) is lighter than the other images of this group. We also see that a smaller size does not mean a faster execution for example `python:alpine` is the smallest image (39.3 MB), but it takes more time (2.026 s, compared to 1.678 s for `python:3-slim`). I don't consider `python:latest` because its size is too big compared to the others (439 MB). Based on all that, I will choose the image `python:3-slim`.
