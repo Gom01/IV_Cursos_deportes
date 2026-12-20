@@ -12,8 +12,6 @@ These links contain a list of all the tools I inspected:
 - https://github.com/cleder/awesome-python-testing: it classifies the Python testing tools by category (assertion libraries, test runners...)
 - https://haselhurst.co.uk/the-best-assertion-libraries-for-your-automated-tests/: it is only about assertion libraries, which is the first tool I had to choose.
 
-I found them on 09.12.2026 and completed the search for test runners on 16.12.2026. The tools I kept are the only ones which respect the requirements.
-
 ## Assertion tool
 
 ### Requirements:
@@ -157,19 +155,6 @@ I apply the F.I.R.S.T. principles to create all my tests.
 
 - Fast: my tests are fast to run, because I use data which is written directly in the tests, so there is no need to look into a database or something else.
 - Independent: every test recreates a new network (red_senderos) before each test, so no test depends on another one.
-- Repeatable: the tests can be repeated, because they only use data which is written in the tests, so they are deterministic.
+- Repeatable: the tests can be repeated, because they only use data wh ch is written in the tests, so they are deterministic.
 - Self-validating: the assertions decide alone if a test passes or fails. With the name of the test and the assertion, we can easily see which tests don't pass, and why.
 - Timely: the tests were always created before, and then I added the code after (visible in the commits).
-
-
-## Real tests
-
-Based on the Hito 1, I need to add a test with real data. That's why I chose a route near my hometown, took its tramos from the swisstopo file, and measured the same route on map.geo.admin.ch to be sure that my code is working.
-
-- map.geo.admin.ch: 173.20 m
-- my code: 177.1 m
-
-A margin of 5 m is accepted, because the measure on the map does not follow exactly the points of swisstopo.
-
-I made a screenshot of the measure on map.geo.admin.ch.
-![real data test](../img/real_test.png)
