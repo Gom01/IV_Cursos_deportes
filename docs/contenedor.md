@@ -104,17 +104,17 @@ hyperfine --warmup 3 --runs 20 \
   "docker run -u 1001 -t -v `pwd`:/app/test test-python-latest"
 ```
 
-## Results
+## Results (20.12.2026)
 
-- `ghcr.io/astral-sh/uv:debian-slim`
-- `ghcr.io/astral-sh/uv:alpine`
-- `python:latest`
-- `python:3-slim`
-- `python:alpine`
-- `debian:stable-slim`
-- `ubuntu:latest`
-- `alpine:latest`
+- `python:latest`: 1.508 s ± 0.111
+- `debian:stable-slim`: 1.645 s ± 0.154
+- `ubuntu:latest`: 1.665 s ± 0.197
+- `python:3-slim`: 1.678 s ± 0.097
+- `ghcr.io/astral-sh/uv:debian-slim`: 1.807 s ± 0.110
+- `python:alpine`: 2.026 s ± 0.295
+- `alpine:latest`: 2.198 s ± 0.148
+- `ghcr.io/astral-sh/uv:alpine`: 2.455 s ± 0.213
 
-![hyperfine](../img/containers.png)
+![hyperfine](../img/container.png)
 
 ## Conclusion
