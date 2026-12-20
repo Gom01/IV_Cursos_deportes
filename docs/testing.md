@@ -111,22 +111,22 @@ Based on my choice for the assertion tool, I need a framework which can run test
 
 ### Testing method
 
-I will be using the environment created with uv, then for the six runners I will measure the time it takes to perform all the assertion tests, for that I will use hyperfine.
+I will be using the environment created with uv, then for the six runners I will measure the time it takes to perform all the test that I have in my project, for that I will use hyperfine.
 
 - I will run these tests several times and measure them
 - I will check if the cache can be disabled, or moved
 
-### Results (tested on 16.12.2026)
+### Results (tested on 21.12.2026)
 
 I started the measurements with the execution time of the tests with hyperfine (mean of 20 runs), and we see a real difference.
 
 Results:
-- unittest: 132.3 ms ± 23.6 ms
-- nose2: 250.3 ms ± 24.2 ms
-- testtools: 257.7 ms ± 42.6 ms
-- zope.testrunner: 382.3 ms ± 50.7 ms
-- unittest-parallel: 495.3 ms ± 61.7 ms
-- pytest: 663.8 ms ± 51.5 ms
+- unittest: 61.6 ms ± 4.0 ms
+- nose2: 139.4 ms ± 7.8 ms
+- testtools: 176.7 ms ± 12.1 ms
+- zope.testrunner: 269.3 ms ± 15.2 ms
+- unittest-parallel: 453.0 ms ± 22.3 ms
+- pytest: 546.5 ms ± 12.1 ms
 
 ![execution_time](../img/execution_time.png)
 
@@ -145,7 +145,7 @@ We can see that unittest doesn't write any cache file in the directory with this
 
 ### Choice
 
-Based on the results, I choose unittest because it is the fastest (132.3 ms), and by far.
+Based on the results, I choose unittest because it is the fastest (61.6 ms), and by far.
 
 ## F.I.R.S.T.
 I apply the F.I.R.S.T. principles to create all my tests.
