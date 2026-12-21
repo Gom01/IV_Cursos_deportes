@@ -19,7 +19,7 @@ I saw different ways to create images in my specific case.
 - Is maintained (updated during the last year at least)
 
 ## Criteria
-- Size of the final image: it will be taken into account because it will be downloaded every time the integration service uses it.
+- Compressed size of the final image: the image will be downloaded every time the integration service uses it. I measure the compressed size because it is the same on all machines. If I measured the download time, it would not be the same, because it depends on the network.
 - Performance: I will measure the time to launch the tests with the given command, because it will be used every time.
 
 ## Search (20.12.2026)
@@ -106,6 +106,8 @@ hyperfine --warmup 3 --runs 20 \
 [Tested Dockerfiles](https://github.com/Gom01/IV_Cursos_deportes/tree/e38bd01/Dockerfiles)
 
 ## Results (20.12.2026)
+
+On the server, the time will be a bit different, but the groups will stay the same, because I used the same conditions.
 
 Mean wall time ± standard deviation, and compressed size:
 
