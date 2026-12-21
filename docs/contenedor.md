@@ -22,6 +22,8 @@ I saw different ways to create images in my specific case.
 - Compressed size of the final image: the image will be downloaded every time the integration service uses it. I measure the compressed size because it is the same on all machines. If I measured the download time, it would not be the same, because it depends on the network.
 - Performance: I will measure the time to launch the tests with the given command, because it will be used every time.
 
+To find the best image, I will first consider the execution time, because every time I launch the command, I will have to wait for this time. Then I will consider the size of the image, because it could already be downloaded, so it matters less.
+
 ## Search (20.12.2026)
 
 ### uv images
@@ -124,7 +126,9 @@ Mean wall time ± standard deviation, and compressed size:
 ![size](../img/size.png)
 
 ## Conclusion
-Based on the results, we can see that the glibc-based images have almost the same execution time, around 1.6 s. For the size, we see that `python:3-slim` (63.9 MB) is lighter than the other images of this group. We also see that a smaller size does not mean a faster execution for example `python:alpine` is the smallest image (39.3 MB), but it takes more time (2.026 s, compared to 1.678 s for `python:3-slim`). I don't consider `python:latest` because its size is too big compared to the others (439 MB). Based on all that, I will choose the image `python:3-slim`.
+Based on the results, we can see that the glibc-based images have almost the same execution time, around 1.6 s, because their standard deviations overlap. So they are the fastest group. In this group, I will look for the image with the smallest size. For the size, we see that `python:3-slim` (63.9 MB) is lighter than the other images of this group.
+
+We notice that a smaller size does not mean a faster execution: for example, `python:alpine` is the smallest image (39.3 MB), but it takes more time (2.026 s, compared to 1.678 s for `python:3-slim`). I don't consider `python:latest` because its size (439 MB) is bigger than the others of the group. Based on all that, I will choose the image `python:3-slim`.
 
 ## Rebuilding the image
 
