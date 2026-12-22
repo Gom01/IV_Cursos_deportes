@@ -33,7 +33,7 @@ These links contain a list of all the tools I inspected:
 
 I will create a file for each tool, outside the repository, in a python 3.14 environment created with uv. Each file will be launched with `python <file>.py`, without any runner.
 
-Each file contains the same tests:
+Each files contains tests which are similar than my project:
 - Detects that my code raises a ValueError
 - Compares a float with tolerance (based on the HU1)
 - Shows the expected and obtained values when a test fails

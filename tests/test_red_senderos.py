@@ -158,9 +158,9 @@ class TestRedSenderos(unittest.TestCase):
     def test_real_distance_is_matching_with_map_geo_admin(self):
         red, recorrido = self._real_path_with_two_tramos_swisstopo()
         self.assertAlmostEqual(red.distance_recorrido(recorrido),
-                                421.60, delta=5)
+                               421.60, delta=5)
 
     def test_real_desnivel_is_matching_with_map_geo_admin(self):
         red, recorrido = self._real_path_with_two_tramos_swisstopo()
         self.assertAlmostEqual(red.desnivel_recorrido(recorrido),
-                                78.90, delta=5)
+                               78.90, delta=5)
