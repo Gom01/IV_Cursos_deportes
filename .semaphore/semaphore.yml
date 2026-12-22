@@ -1,0 +1,30 @@
+version: v1.0
+name: Running tests with Semaphore
+agent:
+  machine:
+    type: a2-standard-4
+    os_image: ubuntu2404
+blocks:
+  - name: python-3-14
+    
+    task:
+      jobs:
+        - commands:
+            - checkout
+            - curl -LsSf https://astral.sh/uv/install.sh | sh
+            - ~/.local/bin/uv run --python 3.14 rr test
+  - name: python-3-16
+    
+    task:
+      jobs:
+        - commands:
+            - checkout
+            - curl -LsSf https://astral.sh/uv/install.sh | sh
+            - ~/.local/bin/uv run --python 3.16 rr test
+  - name: container
+    
+    task:
+      jobs:
+        - commands:
+            - checkout
+            - docker run -t -v `pwd`:/app/test gom01/iv_cursos_deportes
