@@ -10,6 +10,8 @@ on:
       - 'pyproject.toml'
       - 'uv.lock'
       - '.github/workflows/docker-publish.yml'
+  schedule:
+    - cron: '0 3 * * 1'
 
 jobs:
   build:
