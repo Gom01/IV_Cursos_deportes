@@ -1,4 +1,4 @@
-name: Running tests with GitHub Actions
+name: Testing Python versions
 
 on: push
 
@@ -15,9 +15,3 @@ jobs:
               run: curl -LsSf https://astral.sh/uv/install.sh | sh
             - name: Run the tests
               run: ~/.local/bin/uv run --python ${{ matrix.version }} rr test
-    container:
-        runs-on: ubuntu-24.04
-        steps:
-            - uses: actions/checkout@v7
-            - name: Run the tests in the container
-              run: docker run -t -v `pwd`:/app/test gom01/iv_cursos_deportes
