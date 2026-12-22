@@ -70,3 +70,5 @@ Mean: 21.5 s, standard deviation: 9.6 s
 
 The 10 pushes are the commits from [558cd2a](https://github.com/Gom01/IV_Cursos_deportes/commit/558cd2abe0624081a9e780b639b5307958e5c7a5) to [503ab7e](https://github.com/Gom01/IV_Cursos_deportes/commit/503ab7e9def252372abe5495476314cf31a00556).
 
+## Choice
+Based on the results, GitHub Actions is the fastest for both roles. I choose GitHub Actions to test the Python versions and CircleCI to test the container. The biggest difference is in the Python tests (3 s, against 1 s for the container), so GitHub Actions is more appropriate there. I need a second tool for the other role, so I use CircleCI.
