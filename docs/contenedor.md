@@ -133,6 +133,7 @@ We notice that a smaller size does not mean a faster execution: for example, `py
 
 ## Rebuilding the image
 
-The image is only rebuilt when the workflow, the `Dockerfile`, `pyproject.toml` or `uv.lock` is modified, because these files are used inside the image or used to make it.
+The image is rebuilt when the workflow, the `Dockerfile`, `pyproject.toml` or `uv.lock` is modified, because these files are used inside the image or used to make it.
+It is also rebuilt every week on Monday at 3:00 UTC using a cron, because the base image could change sometimes, so I need to take the latest version of it.
 When my code, tests or documentation change, I don't need to rebuild the image, because the project folder is mounted directly in the container, in `/app/test`.
 `Objetivo-5` is there to publish the image before merging into `main`.
