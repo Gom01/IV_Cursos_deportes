@@ -1,0 +1,38 @@
+version: 2.1
+
+jobs:
+    python:
+        parameters:
+            version:
+                type: string
+        machine:
+            image: ubuntu-2404:current
+        steps:
+            - checkout
+            - run:
+                name: Install uv
+                command: curl -LsSf https://astral.sh/uv/install.sh | sh
+            - run:
+                name: Run the tests
+                command: ~/.local/bin/uv run --python << parameters.version >> rr test
+    container:
+        machine:
+            image: ubuntu-2404:current
+        steps:
+            - checkout
+            - run:
+                name: Run the tests in the container
+                command: docker run -t -v `pwd`:/app/test gom01/iv_cursos_deportes
+
+workflows:
+    python-3-14:
+        jobs:
+            - python:
+                version: "3.14"
+    python-3-16:
+        jobs:
+            - python:
+                version: "3.16"
+    container:
+        jobs:
+            - container
