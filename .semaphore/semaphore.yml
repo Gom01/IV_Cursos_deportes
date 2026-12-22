@@ -2,7 +2,7 @@ version: v1.0
 name: Running tests with Semaphore
 agent:
   machine:
-    type: a2-standard-4
+    type: f1-standard-2
     os_image: ubuntu2404
 blocks:
   - name: python-3-14
