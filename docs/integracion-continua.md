@@ -21,7 +21,6 @@ I removed all the tools which were not usable in my case for example the tools t
 The tools I selected:
 - GitHub Actions: https://github.com/features/actions
 - CircleCI: https://circleci.com/
-- Semaphore: https://semaphore.io/
 
 ## How I will test it
 For the tests I will push 10 times on my branch, and measure the time it takes for each CI system. I will use the time between the `git push`, noted with the command `date`, and the `completed_at` of the check in GitHub. Between each attempt, I will wait until everything is finished.
