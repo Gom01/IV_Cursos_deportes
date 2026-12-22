@@ -124,7 +124,7 @@ uv run rr check
 Para lanzar los tests:
 
 ```bash
-docker run -u 1001 -t -v `pwd`:/app/test gom01/iv_cursos_deportes
+docker run -t -v `pwd`:/app/test gom01/iv_cursos_deportes
 ```
 
 Esta orden lanza todos los tests dentro de un contenedor.
