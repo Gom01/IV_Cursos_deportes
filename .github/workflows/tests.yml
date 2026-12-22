@@ -1,0 +1,23 @@
+name: Running tests with GitHub Actions
+
+on: push
+
+jobs:
+    python:
+        runs-on: ubuntu-24.04
+        strategy:
+            fail-fast: false
+            matrix:
+                version: ["3.14", "3.16"]
+        steps:
+            - uses: actions/checkout@v7
+            - name: Install uv
+              run: curl -LsSf https://astral.sh/uv/install.sh | sh
+            - name: Run the tests
+              run: ~/.local/bin/uv run --python ${{ matrix.version }} rr test
+    container:
+        runs-on: ubuntu-24.04
+        steps:
+            - uses: actions/checkout@v7
+            - name: Run the tests in the container
+              run: docker run -t -v `pwd`:/app/test gom01/iv_cursos_deportes
