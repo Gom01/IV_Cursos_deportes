@@ -132,3 +132,11 @@ Esta orden lanza todos los tests dentro de un contenedor.
 La elección de la imagen base se explica en [docs/contenedor.md](docs/contenedor.md).
 
 Actualmente, se lanza un workflow cuando los ficheros `Dockerfile`, `pyproject.toml`, `.github/workflows/docker-publish.yml` o `uv.lock` se modifican y se suben a `main` o a `Objetivo-5` (usada para publicar la imagen antes de la fusión). El workflow construye la imagen y la sube a Docker Hub.
+
+## Integración continua
+
+En cada push se lanza la integración continua, con tres tests:
+- GitHub Actions lanza los tests con Python 3.14 y 3.16.
+- CircleCI lanza los tests en el contenedor, con la última versión estable de Python.
+
+La elección de los sistemas se explica en [docs/integracion-continua.md](docs/integracion-continua.md).
