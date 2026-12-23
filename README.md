@@ -115,7 +115,20 @@ uv run rr check
 ```
 
 - `uv run rr install`: crea el entorno virtual e instala las dependencias de desarrollo, con las versiones fijadas en `uv.lock`.
-- `uv run rr test`: lanza los tests con pytest. No hay test en este momento.
+- `uv run rr test`: lanza los tests con unittest, sin crear caché (`-B`).
 - `uv run rr check`: comprueba solo la sintaxis del código, incluidas las entidades del modelo. Compila los ficheros sin ejecutarlos, así que detecta los errores de sintaxis sin lanzar el programa.
 
 - [docs/automatizacion.md](docs/automatizacion.md)
+
+## Ejecutar los tests en un contenedor
+Para lanzar los tests:
+
+```bash
+docker run -t -v `pwd`:/app/test gom01/iv_cursos_deportes
+```
+
+Esta orden lanza todos los tests dentro de un contenedor.
+
+La elección de la imagen base se explica en [docs/contenedor.md](docs/contenedor.md).
+
+Actualmente, se lanza un workflow cuando los ficheros `Dockerfile`, `pyproject.toml`, `.github/workflows/docker-publish.yml` o `uv.lock` se modifican y se suben a `main` o a `Objetivo-5` (usada para publicar la imagen antes de la fusión). El workflow construye la imagen y la sube a Docker Hub.

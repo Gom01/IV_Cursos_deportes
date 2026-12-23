@@ -9,3 +9,18 @@ MIN_PUNTOS_TRAMO: Final[int] = 2
 @dataclass(frozen=True)
 class Tramo:
     _puntos: tuple[PosicionLV95, ...]
+
+    def points_from(self, start: PosicionLV95) -> list[PosicionLV95]:
+        if self._puntos[0] == start:
+            return list(self._puntos)
+        if self._puntos[-1] == start:
+            return list(reversed(self._puntos))
+        raise ValueError("The tramo does not start or end at this point")
+
+    def is_usable(self) -> bool:
+        if len(self._puntos) < MIN_PUNTOS_TRAMO:
+            return False
+        for point in self._puntos:
+            if not point.has_altitude():
+                return False
+        return True
