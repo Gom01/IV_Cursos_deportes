@@ -1,0 +1,16 @@
+version: 2.1
+
+jobs:
+    container:
+        machine:
+            image: ubuntu-2404:current
+        steps:
+            - checkout
+            - run:
+                name: Run the tests in the container
+                command: docker run -t -v `pwd`:/app/test gom01/iv_cursos_deportes
+
+workflows:
+    container:
+        jobs:
+            - container
