@@ -50,6 +50,7 @@ gh api repos/Gom01/IV_Cursos_deportes/commits/558cd2a/check-runs --jq '.check_ru
 Time = `completed_at` - time of the push.
 
 ![Results of one test](../img/github_ci.png)
+![Time of the push](../img/push.png)
 
 ## Results (22.12.2026)
 Time in seconds from the `git push` to the `completed_at` of the check, for the 10 pushes.
