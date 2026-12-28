@@ -7,6 +7,9 @@ jobs:
         steps:
             - checkout
             - run:
+                name: Building the docker image
+                command: docker build -t gom01/iv_cursos_deportes .
+            - run:
                 name: Run the tests in the container
                 command: docker run -t -v `pwd`:/app/test gom01/iv_cursos_deportes
 
