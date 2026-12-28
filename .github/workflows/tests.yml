@@ -8,10 +8,10 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                version: ["3.14", "3.16"]
+                version: ["3.14", ">=3a0"]
         steps:
             - uses: actions/checkout@v7
             - name: Install uv
               run: curl -LsSf https://astral.sh/uv/install.sh | sh
             - name: Run the tests
-              run: ~/.local/bin/uv run --python ${{ matrix.version }} rr test
+              run: ~/.local/bin/uv run --managed-python --python "${{ matrix.version }}" rr test
