@@ -15,8 +15,6 @@ These links contain a list of all the tools I inspected:
 ## Assertion tool
 
 ### Requirements:
-- It should still be maintained (one year max)
-- The tool should be mature (no less than one year)
 - The tool should work without runner (python <file>.py)
 - It should be able to check that my code raises an exception.
 
@@ -93,8 +91,6 @@ So both `unittest` and `assertpy` meet the two criteria. However, in the next st
 Based on my choice for the assertion tool, I need a framework which can run tests written with `TestCase`, the class of unittest.
 
 ### Requirements
-- It should still be maintained (one year max)
-- The tool should be mature (no less than one year)
 - Can be configured to not write its cache in the project directory
 - The runner should find and execute the tests from TestCase
 
