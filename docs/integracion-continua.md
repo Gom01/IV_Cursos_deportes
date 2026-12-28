@@ -3,7 +3,7 @@
 In this objective I want to use CI systems to automate my tests.
 For that I will use two different tools:
 - One tool launches the Docker image, which contains the latest stable version of Python (`python:3-slim`)
-- The other tool launches `uv run rr test` with the oldest version which works with my project (3.14) and the version in development (3.16), so I will always be notified if something breaks.
+- The other tool launches `uv run rr test` with the oldest version which works with my project (3.14). Because when I use python 3.13 I get a NameError with PosicionLV95. I also test the version in development (3.16), so I will always be notified if something breaks.
 
 ## Requirements
 - I want to use only free tools (using the free plans)
