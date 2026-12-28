@@ -99,6 +99,15 @@ So both `unittest` and `assertpy` meet the two criteria. To know which assertion
 I follow the same process as for the assertion tool: I create one file for each combination, with the same tests taken from my project and I measure the execution time with hyperfine (mean of 20 runs). The best tool will be the fastest.
 
 ### Results (tested on 28.12.2026)
+- unittest: 145.0 ms ± 38.5 ms
+- unittest framework with assertpy: 245.7 ms ± 38.0 ms
+- pytest with assertpy: 618.2 ms ± 50.4 ms
+
+![framework](../img/framework.png)
+
+### Choice
+
+Based on these results, unittest (assertion tool and framework) is the best choice, because it is the fastest.
 
 
 ## Test runner
