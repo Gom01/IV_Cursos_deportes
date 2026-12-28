@@ -32,7 +32,7 @@ For each tool I created one configuration file. At each push, each tool will:
 
 These three tasks run in parallel, and all the tools start on the same push.
 
-I will then calculate the mean and the standard deviation for each tool and each role. For the Python role, I will take the slowest of 3.14 and 3.16. For the container role, I will take the Docker container alone. For each role, I will choose the fastest tool.
+I will then calculate the mean and the standard deviation for each tool and each role. For the Python role, I will take the slowest of 3.14 and 3.16. For the container role, I will take the Docker container alone. For each role, I will choose the fastest tool. I need two different tools. So if the same tool is the fastest for both roles, it takes the role where its advantage is the biggest, and the other tool takes the other role.
 
 ## Script and example
 For this we cannot use hyperfine, so I decided to measure by hand my results.
