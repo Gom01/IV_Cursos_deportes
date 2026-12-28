@@ -82,13 +82,28 @@ test_assertpy()
 
 Based on the results, `assert` doesn't meet the second criterion because when a test fails, the message doesn't show the expected value and the obtained value. It also needs the `math` module to compare floats with tolerance. 
 `unittest` respects all the criteria and comes with Python, meaning that it is always maintained. `assertpy` respects all the criteria too.
+So both `unittest` and `assertpy` meet the two criteria. To know which assertion tool I will use, I will test them with two frameworks.
 
-So both `unittest` and `assertpy` meet the two criteria. However, in the next step we need to find a framework. `unittest` is a framework which already has its own assertions, but for `assertpy` I need to look for a new tool. So `assertpy` adds no value compared to `unittest`. That's why my choice is unittest.
+## Framework
+
+### Tested combinations
+- unittest (assertions and framework)
+- unittest framework with assertpy
+- pytest with assertpy
+
+### Criteria
+- Execution time of the same tests
+
+### Testing method
+
+I follow the same process as for the assertion tool: I create one file for each combination, with the same tests taken from my project and I measure the execution time with hyperfine (mean of 20 runs). The best tool will be the fastest.
+
+### Results (tested on 28.12.2026)
 
 
-## Test-runner and Framework
+## Test runner
 
-Based on my choice for the assertion tool, I need a framework which can run tests written with `TestCase`, the class of unittest.
+Based on my choices for the assertion tool and framework, I need a test-runner which can run tests written with `TestCase`, the class of unittest.
 
 ### Requirements
 - Can be configured to not write its cache in the project directory
