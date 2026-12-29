@@ -140,3 +140,21 @@ En cada push se lanza la integración continua, con tres tests:
 - CircleCI lanza los tests en el contenedor, con la última versión estable de Python.
 
 La elección de los sistemas se explica en [docs/integracion-continua.md](docs/integracion-continua.md).
+
+## Logs y configuración
+Variables de entorno:
+- `LOG_LEVEL`: la cantidad de detalles de los logs (`DEBUG`, `INFO`, `WARNING`, `ERROR`). Por defecto, `INFO`.
+- `SERVER_ADDRESS`: la dirección de ZooKeeper, por ejemplo `localhost:2181`. Por defecto, está vacía y no se usa ningún servidor.
+
+El nivel de los logs se busca primero en el servidor. Si no está, se usa la variable de entorno, que se puede escribir en un fichero `.env`. Si tampoco existe, se usa el valor por defecto.
+
+En local, para usar el fichero `.env`, se lanza el programa con `uv run --env-file .env`.
+
+Para cambiar el nivel en el servidor:
+```bash
+docker run -d --name zookeeper -p 2181:2181 zookeeper
+docker exec zookeeper zkCli.sh create /log_level DEBUG
+docker exec zookeeper zkCli.sh set /log_level INFO
+```
+
+La elección de las herramientas se explica en [docs/logs-configuracion.md](docs/logs-configuracion.md).
