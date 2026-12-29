@@ -1,4 +1,5 @@
 import os
+import logging
 
 from kazoo.client import KazooClient
 from kazoo.exceptions import NoNodeError
@@ -6,6 +7,9 @@ from kazoo.handlers.threading import KazooTimeoutError
 
 
 class Configuration:
+    def __init__(self, logger: logging.Logger):
+        self._logger = logger
+
     def log_level(self) -> str:
         server_level = self._level_from_server()
         if server_level:
@@ -25,7 +29,8 @@ class Configuration:
             client.start(timeout=2)
             value, stat = client.get("/log_level")
             return value.decode()
-        except (KazooTimeoutError, NoNodeError):
+        except (KazooTimeoutError, NoNodeError) as error:
+            self._logger.warning("Could not retrieve log level from server: %r", error)
             return None
         finally:
             client.stop()
