@@ -73,7 +73,14 @@ Based on these sources, I will keep these tools:
 - parse_it: https://pypi.org/project/parse-it/
 
 ### Testing:
-I will create a .env file which contains some variables, and then a small program which reads them with each tool. I will choose the tool that is the fastest.
+I will create this .env file, and then a small program which reads the two variables with each tool:
+
+```
+LOG_LEVEL=DEBUG
+SERVER_ADDRESS=localhost:2379
+```
+
+I will launch all the programs with `uv run`, because os.environ needs it ro read the .env.
 
 ### Result
 ...
