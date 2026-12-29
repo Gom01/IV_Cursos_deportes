@@ -30,7 +30,7 @@ https://www.libhunt.com/l/python/topic/logging
 
 ### Testing:
 I will create a small file which creates tramos and a red, and then calculates the distance and desnivel of 1000 recorridos. I chose 1000 because one request of the user could compare many recorridos before finding the right one. It is an estimation for now.
-Each recorrido gives two DEBUG messages (distance and desnivel), and the red gives one INFO message. So I will get arround 2001 logs on my laptop (DEBUG) and only one for the server (INFO). So, I will measure with INFO, because it is the level of the server.
+Each recorrido gives two DEBUG messages (distance and desnivel), and the red gives one INFO message. So I will get arround 2001 logs on my laptop (DEBUG) and only one for the server (INFO). So, I will measure with DEBUG, to see which tools is the fastest
 
 ### Result
 ...
