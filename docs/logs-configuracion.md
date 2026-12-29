@@ -121,9 +121,38 @@ Based on these sources, I will keep these tools:
 - etcd, with etcd3gw: https://pypi.org/project/etcd3gw/
 
 ### Testing:
-I will run each server in a container, and write a small program which reads the level with each client and I will choose the server of the fastest client.
+I will run each server in a container, and write a small program which reads the level with each client.
 
-### Result
-...
+First, I start the two servers:
+- ZooKeeper (https://hub.docker.com/_/zookeeper)
+- etcd (https://etcd.io/docs/v3.6/op-guide/container/)
+
+```bash
+docker run -d --name zookeeper -p 2181:2181 zookeeper
+
+docker run -d --name etcd -p 2379:2379 gcr.io/etcd-development/etcd:v3.7.5 \
+  /usr/local/bin/etcd \
+  --listen-client-urls http://0.0.0.0:2379 \
+  --advertise-client-urls http://localhost:2379
+```
+
+Then, I store the level of the logs on each server, as a key and a value:
+- ZooKeeper: https://zookeeper.apache.org/doc/r3.10.0/admin-ops/cli/
+- etcd: https://etcd.io/docs/v3.6/dev-guide/interacting_v3/
+
+```bash
+docker exec zookeeper zkCli.sh create /log_level DEBUG
+docker exec etcd /usr/local/bin/etcdctl put log_level DEBUG
+```
+
+### Result (29.12.2026)
+Measured with hyperfine (3 warmup runs, 20 runs)
+
+Mean ± standard deviation:
+- ZooKeeper, with kazoo: 243.9 ms ± 24.1
+- etcd, with etcd3gw: 690.9 ms ± 128.9
+
+![Settings server results](../img/server_settings.png)
+
 ### Choice
-...
+I choose ZooKeeper with kazoo, because it is the fastest (243.9 ms against 690.9 ms).
