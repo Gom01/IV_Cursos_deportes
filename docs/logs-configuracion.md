@@ -15,6 +15,7 @@ The levels in my project:
 - Should still be maintained (less than one year ago)
 - Has level of information (INFO, ERROR...) which is configurable
 - the loggers should be independent
+- Can show the date and the level of each message, so that I can read the logs
 
 ### Criterion
 - Measure of the time it takes to run a small program (20 runs, the fastest is the best). If the results overlap (mean ± standard deviation), I will take the one with the lowest standard deviation (regularity)
@@ -25,7 +26,6 @@ https://www.libhunt.com/l/python/topic/logging
 
 - logging: https://docs.python.org/fr/3/howto/logging.html
 - structlog: https://www.structlog.org/en/stable/
-- logfire: https://github.com/pydantic/logfire
 - logbook: https://logbook.readthedocs.io/en/stable/
 
 ### Testing:
