@@ -32,10 +32,19 @@ https://www.libhunt.com/l/python/topic/logging
 I will create a small file which creates tramos and a red, and then calculates the distance and desnivel of 1000 recorridos. I chose 1000 because one request of the user could compare many recorridos before finding the right one. It is an estimation for now.
 Each recorrido gives two DEBUG messages (distance and desnivel), and the red gives one INFO message. So I will get arround 2001 logs on my laptop (DEBUG) and only one for the server (INFO). So, I will measure with DEBUG, to see which tools is the fastest
 
-### Result
-...
+### Result (29.12.2026)
+Measured with hyperfine (3 warmup runs, 20 runs)
+
+Mean ± standard deviation:
+- without logs: 126.3 ms ± 12.4
+- logging: 259.7 ms ± 23.3
+- Logbook: 419.9 ms ± 33.9
+- structlog: 589.7 ms ± 28.0
+
+![Logging library results](../img/logging_library.png)
+
 ### Choice
-...
+Based on the results we see that logging is the fastest tool and by far (only 259.7ms). So I will take this one as my logging library. 
 
 
 ## Configuration
