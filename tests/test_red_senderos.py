@@ -1,3 +1,4 @@
+import logging
 import unittest
 
 from cursodeportes.red_senderos import RedSenderos
@@ -8,6 +9,8 @@ from cursodeportes.recorrido import Recorrido
 
 
 class TestRedSenderos(unittest.TestCase):
+    logger = logging.getLogger("test_red_senderos")
+    logger.addHandler(logging.NullHandler())
 
     def setUp(self):
         self.inicio = PosicionLV95(0, 0, 500)
@@ -29,7 +32,8 @@ class TestRedSenderos(unittest.TestCase):
 
         self.red = RedSenderos(
             frozenset({self.parada1, self.parada2}),
-            frozenset({self.tramo1, self.tramo2, self.tramo3})
+            frozenset({self.tramo1, self.tramo2, self.tramo3}),
+            self.logger
         )
 
     def test_value_of_distance_of_recorrido(self):
@@ -62,7 +66,7 @@ class TestRedSenderos(unittest.TestCase):
     def test_network_refuses_tramo_with_only_one_point(self):
         tramo = Tramo((PosicionLV95(0, 0, 500),))
         with self.assertRaises(ValueError):
-            RedSenderos(frozenset(), frozenset({tramo}))
+            RedSenderos(frozenset(), frozenset({tramo}), self.logger)
 
     def test_network_refuses_tramo_with_a_point_without_altitude(self):
         tramo = Tramo((
@@ -70,7 +74,7 @@ class TestRedSenderos(unittest.TestCase):
             PosicionLV95(12, 16)
         ))
         with self.assertRaises(ValueError):
-            RedSenderos(frozenset(), frozenset({tramo}))
+            RedSenderos(frozenset(), frozenset({tramo}), self.logger)
 
     def test_network_refuses_tramo_which_is_not_in_the_network(self):
         tramo_not_in_network = Tramo((
@@ -149,7 +153,8 @@ class TestRedSenderos(unittest.TestCase):
         ))
         red = RedSenderos(
             frozenset(),
-            frozenset({tramo_200638, tramo_374256})
+            frozenset({tramo_200638, tramo_374256}),
+            self.logger
         )
         recorrido = Recorrido((tramo_200638, tramo_374256),
                               PosicionLV95(2564425.04, 1121111.5, 572.84))
@@ -164,3 +169,36 @@ class TestRedSenderos(unittest.TestCase):
         red, recorrido = self._real_path_with_two_tramos_swisstopo()
         self.assertAlmostEqual(red.desnivel_recorrido(recorrido),
                                78.90, delta=5)
+
+    def test_refused_tramo_is_logged_as_error(self):
+        tramo = Tramo((self.inicio,))
+        with (self.assertLogs(self.logger) as logs,
+              self.assertRaises(ValueError)):
+            RedSenderos(frozenset(), frozenset({tramo}), self.logger)
+        self.assertEqual(logs.output, [
+            f"ERROR:test_red_senderos:Refused tramo: {tramo}"])
+
+    def test_refused_recorrido_is_logged_as_error(self):
+        other_tramo = Tramo((self.inicio, PosicionLV95(10, 4, 505)))
+        recorrido = Recorrido((other_tramo,), self.inicio)
+        with (self.assertLogs(self.logger) as logs,
+              self.assertRaises(ValueError)):
+            self.red.distance_recorrido(recorrido)
+        self.assertEqual(logs.output, [
+            f"ERROR:test_red_senderos:Refused recorrido: {recorrido}"])
+
+    def test_created_network_is_logged_with_its_number_of_tramos(self):
+        with self.assertLogs(self.logger) as logs:
+            RedSenderos(frozenset(), frozenset({self.tramo1, self.tramo2}),
+                        self.logger)
+        self.assertEqual(logs.output, [
+            "INFO:test_red_senderos:Red created with 2 tramos"])
+
+    def test_distance_and_desnivel_are_logged_as_debug(self):
+        recorrido = Recorrido((self.tramo1, self.tramo2), self.inicio)
+        with self.assertLogs(self.logger, level="DEBUG") as logs:
+            self.red.distance_recorrido(recorrido)
+            self.red.desnivel_recorrido(recorrido)
+        self.assertEqual(logs.output, [
+            "DEBUG:test_red_senderos:Distance: 10.0 m",
+            "DEBUG:test_red_senderos:Desnivel: 20.0 m"])
