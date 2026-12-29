@@ -82,10 +82,21 @@ SERVER_ADDRESS=localhost:2379
 
 I will launch all the programs with `uv run`, because os.environ needs it ro read the .env.
 
-### Result
-...
+### Result (29.12.2026)
+Measured with hyperfine (3 warmup runs, 20 runs)
+
+Mean ± standard deviation:
+- os.environ (with uv): 26.0 ms ± 3.0
+- python-dotenv: 116.1 ms ± 7.8
+- django-environ: 145.2 ms ± 13.8
+- environs: 255.2 ms ± 43.0
+- parse_it: 337.1 ms ± 18.6
+- pydantic-settings: 619.1 ms ± 83.8
+
+![Configuration results](../img/configuration.png)
+
 ### Choice
-...
+Based on this results we can see that os.environ is a lot faster than the other tools (26ms). So I will choose it for my project.
 
 
 ## Settings server
