@@ -23,8 +23,6 @@ The levels in my project:
 https://github.com/vinta/awesome-python#logging
 https://www.libhunt.com/l/python/topic/logging
 
-Based on these sources, some tools cannot pass because, for example, they don't have a level of error (Eliot), have only one global logger (Loguru), are not maintained (pygogo, aiologger), or are not complete, only tools around logging (colorlog, asgi-correlation-id, Sentry...).
-
 - logging: https://docs.python.org/fr/3/howto/logging.html
 - structlog: https://www.structlog.org/en/stable/
 - logfire: https://github.com/pydantic/logfire
@@ -56,8 +54,6 @@ In my project, I will have a .env file which will contain the level of the logs 
 ### Found tools:
 https://github.com/vinta/awesome-python#configuration-files
 https://www.libhunt.com/l/python/topic/configuration
-
-Some tools were removed because they are too old (python-decouple, classyconf, django-dotenv), don't read the .env (environ-config), don't announce support for Python 3.15 (dynaconf), or are made for another use (configparser, hydra-core).
 
 Based on these sources, I will keep these tools:
 - os.environ (with uv): https://docs.python.org/3/library/os.html#os.environ
