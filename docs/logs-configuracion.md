@@ -2,13 +2,13 @@
 
 ## Logging library
 This tool will write all the necessary informations to the standard output when an error or something happens. 
-In my case, the logs will be used to explain the key events, for example when the desnivel is calculated, when there is an error, when the red is created, when a recorrido is refused.
+In my case, the logs will be used to explain the key events, for example when the desnivel is calculated, when there is an error, when the red is created.
 
 The levels in my project:
 - DEBUG: Distance and desnivel calulated
 - INFO: Creation of the red
 - WARNING: Distant server doesn't respond
-- ERROR: Refused tramo or recorrido
+- ERROR: Refused recorrido
 
 ### Requirements:
 - Works with Python (3.14-3.16) and my container
