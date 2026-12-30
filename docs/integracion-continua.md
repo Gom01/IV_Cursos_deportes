@@ -33,8 +33,10 @@ For each tool I created one configuration file. At each push, each tool will:
 
 These three tasks run in parallel, and all the tools start on the same push, and Buildkite was measured later.
 
-I will then calculate the mean and the standard deviation for each tool and each role. For the Python role, I will take the slowest of 3.14 and 3.16. For the container role, I will take the Docker container alone. For each role, I will choose the fastest tool.
-After the measurements, I saw that the means were too close to decide only with the speed. So I also look at which tool is the most regular (the smallest standard deviation). This matters because the developer then knows how long he will have to wait.
+I will then calculate the mean and the standard deviation for each tool and each role. For the Python role, I will take the slowest of 3.14 and 3.16. For the container role, I will take the Docker container alone. For each role, I will choose the fastest tool, and I need two different tools in the end.
+I added two rules after the measurements:
+- If the means are too close to decide only with the speed, I also look at which tool is the most regular (the smallest standard deviation). This matters because the developer then knows how long he will have to wait.
+- If a tool is already used for one role, I cannot use it for the other one.
 
 ## Script and example
 For this we cannot use hyperfine, so I decided to measure by hand my results.
