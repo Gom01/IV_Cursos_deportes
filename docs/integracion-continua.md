@@ -59,12 +59,16 @@ Time in seconds from the `git push` to the `completed_at` of the check, for the 
 
 ### 22.12.2026
 Testing Python (slowest of the two versions):
-- GitHub Actions: 21, 14, 20, 15, 17, 16, 16, 20, 22, 15. Mean: 17.6 s, standard deviation: 2.9 s
-- CircleCI: 36, 14, 22, 39, 14, 19, 15, 15, 18, 14. Mean: 20.6 s, standard deviation: 9.3 s
+- GitHub Actions: 21, 14, 20, 15, 17, 16, 16, 20, 22, 15
+Mean: 17.6 s, standard deviation: 2.9 s
+- CircleCI: 36, 14, 22, 39, 14, 19, 15, 15, 18, 14
+Mean: 20.6 s, standard deviation: 9.3 s
 
 Testing the container:
-- GitHub Actions: 31, 16, 18, 22, 18, 18, 19, 15, 28, 20. Mean: 20.5 s, standard deviation: 5.2 s
-- CircleCI: 37, 13, 22, 40, 17, 23, 15, 17, 18, 13. Mean: 21.5 s, standard deviation: 9.6 s
+- GitHub Actions: 31, 16, 18, 22, 18, 18, 19, 15, 28, 20
+Mean: 20.5 s, standard deviation: 5.2 s
+- CircleCI: 37, 13, 22, 40, 17, 23, 15, 17, 18, 13
+Mean: 21.5 s, standard deviation: 9.6 s
 
 The 10 pushes are the commits from [558cd2a](https://github.com/Gom01/IV_Cursos_deportes/commit/558cd2abe0624081a9e780b639b5307958e5c7a5) to [503ab7e](https://github.com/Gom01/IV_Cursos_deportes/commit/503ab7e9def252372abe5495476314cf31a00556).
 
@@ -72,14 +76,20 @@ The 10 pushes are the commits from [558cd2a](https://github.com/Gom01/IV_Cursos_
 On these pushes, GitHub Actions only launched the Python tests and CircleCI only the container.
 
 Testing Python (slowest of the two versions):
-- Buildkite: 21, 19, 19, 18, 19, 18, 19, 19, 19, 17. Mean: 18.8 s, standard deviation: 1.0 s
-- GitHub Actions: 14, 19, 17, 12, 20, 13, 13, 13, 15, 14. Mean: 15.0 s, standard deviation: 2.7 s
+- Buildkite: 21, 19, 19, 18, 19, 18, 19, 19, 19, 17
+Mean: 18.8 s, standard deviation: 1.0 s
+- GitHub Actions: 14, 19, 17, 12, 20, 13, 13, 13, 15, 14
+Mean: 15.0 s, standard deviation: 2.7 s
 
 Testing the container:
-- Buildkite: 19, 19, 19, 18, 18, 22, 18, 18, 19, 17. Mean: 18.7 s, standard deviation: 1.3 s
-- CircleCI: 27, 21, 24, 40, 18, 18, 47, 41, 20, 48. Mean: 30.4 s, standard deviation: 12.2 s
+- Buildkite: 19, 19, 19, 18, 18, 22, 18, 18, 19, 17
+Mean: 18.7 s, standard deviation: 1.3 s
+- CircleCI: 27, 21, 24, 40, 18, 18, 47, 41, 20, 48
+Mean: 30.4 s, standard deviation: 12.2 s
 
 The 10 pushes are the commits from [565c8d5](https://github.com/Gom01/IV_Cursos_deportes/commit/565c8d5) to [18d050f](https://github.com/Gom01/IV_Cursos_deportes/commit/18d050f).
 
 ## Choice
-...
+For the Python tests, I choose GitHub Actions because it is the fastest. On the same pushes, its mean is 15.0 s against 18.8 s for Buildkite, and the standard deviations don't overlap. It is also faster and more regular than CircleCI (standard deviation of 2.9 s against 9.3 s).
+
+For the container, I cannot choose GitHub Actions because it is already used for the Python tests, and I need two different tools. Based on my tests, Buildkite is faster than CircleCI (18.7 s against 30.4 s) and much more regular, so I choose Buildkite.
