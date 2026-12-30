@@ -2,7 +2,7 @@ import logging
 import sys
 
 
-def setup_logger(name:str, level:str) -> logging.Logger:
+def setup_logger(name: str, level: str) -> logging.Logger:
     handler = logging.StreamHandler(sys.stdout)
     handler.setFormatter(logging.Formatter(
         "%(asctime)s [%(levelname)s] %(message)s",

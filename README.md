@@ -131,7 +131,7 @@ Esta orden lanza todos los tests dentro de un contenedor.
 
 La elección de la imagen base se explica en [docs/contenedor.md](docs/contenedor.md).
 
-Actualmente, se lanza un workflow cuando los ficheros `Dockerfile`, `pyproject.toml`, `.github/workflows/docker-publish.yml` o `uv.lock` se modifican y se suben a `main` o a `Objetivo-5` (usada para publicar la imagen antes de la fusión). El workflow construye la imagen y la sube a Docker Hub.
+Actualmente, se lanza un workflow cuando los ficheros `Dockerfile`, `pyproject.toml`, `.github/workflows/docker-publish.yml` o `uv.lock` se modifican y se suben a `main` o a `Objetivo-*` (usada para publicar la imagen antes de la fusión). El workflow construye la imagen y la sube a Docker Hub.
 
 ## Integración continua
 
@@ -147,8 +147,6 @@ Variables de entorno:
 - `SERVER_ADDRESS`: la dirección de ZooKeeper, por ejemplo `localhost:2181`. Por defecto, está vacía y no se usa ningún servidor.
 
 El nivel de los logs se busca primero en el servidor. Si no está, se usa la variable de entorno, que se puede escribir en un fichero `.env`. Si tampoco existe, se usa el valor por defecto.
-
-En local, para usar el fichero `.env`, se lanza el programa con `uv run --env-file .env`.
 
 Para cambiar el nivel en el servidor:
 ```bash

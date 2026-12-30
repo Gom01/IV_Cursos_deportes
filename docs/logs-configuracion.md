@@ -8,7 +8,7 @@ The levels in my project:
 - DEBUG: Distance and desnivel calulated
 - INFO: Creation of the red
 - WARNING: Distant server doesn't respond
-- ERROR: Refused recorrido
+- ERROR: Refused recorrido and tramos
 
 ### Requirements:
 - Works with Python (3.14-3.16) and my container
@@ -77,7 +77,7 @@ I will create this .env file, and then a small program which reads the two varia
 
 ```
 LOG_LEVEL=DEBUG
-SERVER_ADDRESS=localhost:2379
+SERVER_ADDRESS=localhost:2181
 ```
 
 I will launch all the programs with `uv run`, because os.environ needs it ro read the .env.

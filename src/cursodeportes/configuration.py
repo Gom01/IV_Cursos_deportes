@@ -30,7 +30,8 @@ class Configuration:
             value, stat = client.get("/log_level")
             return value.decode()
         except (KazooTimeoutError, NoNodeError) as error:
-            self._logger.warning("Could not retrieve log level from server: %r", error)
+            self._logger.warning("Could not retrieve log level " \
+            "from server: %r", error)
             return None
         finally:
             client.stop()
