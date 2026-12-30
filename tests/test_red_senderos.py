@@ -1,5 +1,5 @@
-import logging
 import unittest
+from unittest.mock import Mock
 
 from cursodeportes.red_senderos import RedSenderos
 from cursodeportes.tramo import Tramo
@@ -9,8 +9,6 @@ from cursodeportes.recorrido import Recorrido
 
 
 class TestRedSenderos(unittest.TestCase):
-    logger = logging.getLogger("test_red_senderos")
-    logger.addHandler(logging.NullHandler())
 
     def setUp(self):
         self.inicio = PosicionLV95(0, 0, 500)
@@ -30,6 +28,7 @@ class TestRedSenderos(unittest.TestCase):
         self.parada1 = Parada("Massongex", PosicionLV95(0, 0, 500))
         self.parada2 = Parada("Châtelat", PosicionLV95(9, 12, 510))
 
+        self.logger = Mock()
         self.red = RedSenderos(
             frozenset({self.parada1, self.parada2}),
             frozenset({self.tramo1, self.tramo2, self.tramo3}),
@@ -172,33 +171,27 @@ class TestRedSenderos(unittest.TestCase):
 
     def test_refused_tramo_is_logged_as_error(self):
         tramo = Tramo((self.inicio,))
-        with (self.assertLogs(self.logger) as logs,
-              self.assertRaises(ValueError)):
+        with self.assertRaises(ValueError):
             RedSenderos(frozenset(), frozenset({tramo}), self.logger)
-        self.assertEqual(logs.output, [
-            f"ERROR:test_red_senderos:Refused tramo: {tramo}"])
+        self.logger.error.assert_called_once_with(f"Refused tramo: {tramo}")
 
     def test_refused_recorrido_is_logged_as_error(self):
         other_tramo = Tramo((self.inicio, PosicionLV95(10, 4, 505)))
         recorrido = Recorrido((other_tramo,), self.inicio)
-        with (self.assertLogs(self.logger) as logs,
-              self.assertRaises(ValueError)):
+        with self.assertRaises(ValueError):
             self.red.distance_recorrido(recorrido)
-        self.assertEqual(logs.output, [
-            f"ERROR:test_red_senderos:Refused recorrido: {recorrido}"])
+        self.logger.error.assert_called_once_with(
+            f"Refused recorrido: {recorrido}")
 
     def test_created_network_is_logged_with_its_number_of_tramos(self):
-        with self.assertLogs(self.logger) as logs:
-            RedSenderos(frozenset(), frozenset({self.tramo1, self.tramo2}),
-                        self.logger)
-        self.assertEqual(logs.output, [
-            "INFO:test_red_senderos:Red created with 2 tramos"])
+        self.logger.info.assert_called_once_with("Red created with 3 tramos")
 
-    def test_distance_and_desnivel_are_logged_as_debug(self):
+    def test_distance_is_logged_as_debug(self):
         recorrido = Recorrido((self.tramo1, self.tramo2), self.inicio)
-        with self.assertLogs(self.logger, level="DEBUG") as logs:
-            self.red.distance_recorrido(recorrido)
-            self.red.desnivel_recorrido(recorrido)
-        self.assertEqual(logs.output, [
-            "DEBUG:test_red_senderos:Distance: 10.0 m",
-            "DEBUG:test_red_senderos:Desnivel: 20.0 m"])
+        self.red.distance_recorrido(recorrido)
+        self.logger.debug.assert_called_once_with("Distance: 10.0 m")
+
+    def test_desnivel_is_logged_as_debug(self):
+        recorrido = Recorrido((self.tramo1, self.tramo2), self.inicio)
+        self.red.desnivel_recorrido(recorrido)
+        self.logger.debug.assert_called_once_with("Desnivel: 20.0 m")
