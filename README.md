@@ -136,7 +136,7 @@ Actualmente, se lanza un workflow cuando los ficheros `Dockerfile`, `pyproject.t
 ## Integración continua
 
 En cada push se lanza la integración continua, con tres tests:
-- GitHub Actions lanza los tests con Python 3.14 y 3.16.
+- GitHub Actions lanza los tests con Python 3.14 y con la versión en desarrollo.
 - Buildkite lanza los tests en el contenedor, con la última versión estable de Python.
 
 La elección de los sistemas se explica en [docs/integracion-continua.md](docs/integracion-continua.md).
