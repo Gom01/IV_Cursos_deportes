@@ -131,7 +131,7 @@ Esta orden lanza todos los tests dentro de un contenedor.
 
 La elección de la imagen base se explica en [docs/contenedor.md](docs/contenedor.md).
 
-Actualmente, se lanza un workflow cuando los ficheros `Dockerfile`, `pyproject.toml`, `.github/workflows/docker-publish.yml` o `uv.lock` se modifican y se suben a `main` o a `Objetivo-5` (usada para publicar la imagen antes de la fusión). El workflow construye la imagen y la sube a Docker Hub.
+Actualmente, se lanza un workflow cuando los ficheros `Dockerfile`, `pyproject.toml`, `.github/workflows/docker-publish.yml` o `uv.lock` se modifican y se suben a `main`.
 
 ## Integración continua
 

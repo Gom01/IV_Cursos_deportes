@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - Objetivo-*
     paths:
       - 'Dockerfile'
       - 'pyproject.toml'
