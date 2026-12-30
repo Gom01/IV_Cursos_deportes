@@ -16,7 +16,7 @@ For that I will use two different tools:
 ## Services (22.12.2026)
 I used this list of integration tools: https://dev.to/dev_tips/50-best-cicd-tools-for-2025-the-ultimate-guide-to-automating-your-devops-pipeline-eh1
 
-This list contains 50 tools, but I only tried GitHub Actions, CircleCI and Semaphore. I didn't keep Semaphore because it only sends commit statuses and doesn't use the Checks API. For the others, some were not free or needed a credit card (Travis CI, Google Cloud Build), some only send commit statuses (AppVeyor). Other tools had to be installed on my own server (Jenkins, TeamCity, Buildbot...). Some were only for deployment (Spinnaker, ArgoCD...), and finally some couldn't be used with my GitHub repository (Bitbucket Pipelines).
+This list contains 50 tools, but I only tried GitHub Actions, CircleCI, Buildkite and Semaphore. I didn't keep Semaphore because it only sends commit statuses and doesn't use the Checks API. For the others, some were not free or needed a credit card (Travis CI, Google Cloud Build), some only send commit statuses (AppVeyor). Other tools had to be installed on my own server (Jenkins, TeamCity, Buildbot...). Some were only for deployment (Spinnaker, ArgoCD...), and finally some couldn't be used with my GitHub repository (Bitbucket Pipelines).
 
 The tools I selected:
 - GitHub Actions: https://github.com/features/actions
@@ -31,7 +31,7 @@ For each tool I created one configuration file. At each push, each tool will:
 - launch the tests with Python 3.16
 - launch the Docker container
 
-These three tasks run in parallel, and all the tools start on the same push.
+These three tasks run in parallel, and all the tools start on the same push, and Buildkite was measured later.
 
 I will then calculate the mean and the standard deviation for each tool and each role. For the Python role, I will take the slowest of 3.14 and 3.16. For the container role, I will take the Docker container alone. For each role, I will choose the fastest tool.
 After the measurements, I saw that the means were too close to decide only with the speed. So I also look at which tool is the most regular (the smallest standard deviation). This matters because the developer then knows how long he will have to wait.
@@ -54,26 +54,32 @@ Time = `completed_at` - time of the push.
 ![Results of one test](../img/github_ci.png)
 ![Time of the push](../img/push.png)
 
-## Results (22.12.2026)
-Time in seconds from the `git push` to the `completed_at` of the check, for the 10 pushes.
+## Results (22.12.2026 and 30.12.2026)
+Time in seconds from the `git push` to the `completed_at` of the check, for the 10 pushes. I tested Buildkite later, beacuse I thought that it only sent commit statuses.
 
-Testing python:
-I kept only the slowest between the two version of python.
-- GitHub Actions: 21, 14, 20, 15, 17, 16, 16, 20, 22, 15
-Mean: 17.6s, standard deviation: 2.9s
-- CircleCI: 36, 14, 22, 39, 14, 19, 15, 15, 18, 14
-Mean: 20.6s, standard deviation: 9.3s
+### 22.12.2026
+Testing Python (slowest of the two versions):
+- GitHub Actions: 21, 14, 20, 15, 17, 16, 16, 20, 22, 15. Mean: 17.6 s, standard deviation: 2.9 s
+- CircleCI: 36, 14, 22, 39, 14, 19, 15, 15, 18, 14. Mean: 20.6 s, standard deviation: 9.3 s
 
-Testing container:
-- GitHub Actions: 31, 16, 18, 22, 18, 18, 19, 15, 28, 20
-Mean: 20.5 s, standard deviation: 5.2 s
-- CircleCI: 37, 13, 22, 40, 17, 23, 15, 17, 18, 13
-Mean: 21.5 s, standard deviation: 9.6 s
-
+Testing the container:
+- GitHub Actions: 31, 16, 18, 22, 18, 18, 19, 15, 28, 20. Mean: 20.5 s, standard deviation: 5.2 s
+- CircleCI: 37, 13, 22, 40, 17, 23, 15, 17, 18, 13. Mean: 21.5 s, standard deviation: 9.6 s
 
 The 10 pushes are the commits from [558cd2a](https://github.com/Gom01/IV_Cursos_deportes/commit/558cd2abe0624081a9e780b639b5307958e5c7a5) to [503ab7e](https://github.com/Gom01/IV_Cursos_deportes/commit/503ab7e9def252372abe5495476314cf31a00556).
 
+### 30.12.2026
+On these pushes, GitHub Actions only launched the Python tests and CircleCI only the container.
+
+Testing Python (slowest of the two versions):
+- Buildkite: 21, 19, 19, 18, 19, 18, 19, 19, 19, 17. Mean: 18.8 s, standard deviation: 1.0 s
+- GitHub Actions: 14, 19, 17, 12, 20, 13, 13, 13, 15, 14. Mean: 15.0 s, standard deviation: 2.7 s
+
+Testing the container:
+- Buildkite: 19, 19, 19, 18, 18, 22, 18, 18, 19, 17. Mean: 18.7 s, standard deviation: 1.3 s
+- CircleCI: 27, 21, 24, 40, 18, 18, 47, 41, 20, 48. Mean: 30.4 s, standard deviation: 12.2 s
+
+The 10 pushes are the commits from [565c8d5](https://github.com/Gom01/IV_Cursos_deportes/commit/565c8d5) to [18d050f](https://github.com/Gom01/IV_Cursos_deportes/commit/18d050f).
+
 ## Choice
-GitHub Actions is a bit faster than CircleCI for both roles, but the difference is too small to decide only with the speed.
-For the Python tests, GitHub Actions is also much more regular, for example its standard deviation is 2.9 s, against 9.3 s for CircleCI. So I choose GitHub Actions to test the Python versions.
-For the container, GitHub Actions is also a bit better, but this is where the two tools are the closest. Since I need two different tools, I choose CircleCI for the container.
+...
