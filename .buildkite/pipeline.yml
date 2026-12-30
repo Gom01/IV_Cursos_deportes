@@ -1,0 +1,21 @@
+steps:
+  - label: python-3-14
+    commands:
+      - curl -LsSf https://astral.sh/uv/install.sh | sh
+      - ~/.local/bin/uv run --python 3.14 rr test
+    notify:
+      - github_check:
+          name: python-3-14
+  - label: python-3-16
+    commands:
+      - curl -LsSf https://astral.sh/uv/install.sh | sh
+      - ~/.local/bin/uv run --python 3.16 rr test
+    notify:
+      - github_check:
+          name: python-3-16
+  - label: container
+    commands:
+      - docker run -t -v `pwd`:/app/test gom01/iv_cursos_deportes
+    notify:
+      - github_check:
+          name: container

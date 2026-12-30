@@ -16,11 +16,12 @@ For that I will use two different tools:
 ## Services (22.12.2026)
 I used this list of integration tools: https://dev.to/dev_tips/50-best-cicd-tools-for-2025-the-ultimate-guide-to-automating-your-devops-pipeline-eh1
 
-This list contains 50 tools, but I only tried GitHub Actions, CircleCI and Semaphore. I didn't keep Semaphore because it only sends commit statuses and doesn't use the Checks API. For the others, some were not free or needed a credit card (Travis CI, Google Cloud Build), some only send commit statuses (Buildkite, AppVeyor). Other tools had to be installed on my own server (Jenkins, TeamCity, Buildbot...). Some were only for deployment (Spinnaker, ArgoCD...), and finally some couldn't be used with my GitHub repository (Bitbucket Pipelines).
+This list contains 50 tools, but I only tried GitHub Actions, CircleCI and Semaphore. I didn't keep Semaphore because it only sends commit statuses and doesn't use the Checks API. For the others, some were not free or needed a credit card (Travis CI, Google Cloud Build), some only send commit statuses (AppVeyor). Other tools had to be installed on my own server (Jenkins, TeamCity, Buildbot...). Some were only for deployment (Spinnaker, ArgoCD...), and finally some couldn't be used with my GitHub repository (Bitbucket Pipelines).
 
 The tools I selected:
 - GitHub Actions: https://github.com/features/actions
 - CircleCI: https://circleci.com/
+- BuildKite: https://buildkite.com/docs/pipelines/configure/notify
 
 ## How I will test it
 For the tests I will push 10 times on my branch, and measure the time it takes for each CI system. I will use the time between the `git push`, noted with the command `date`, and the `completed_at` of the check in GitHub. Between each attempt, I will wait until everything is finished.
