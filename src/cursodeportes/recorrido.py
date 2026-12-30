@@ -1,6 +1,10 @@
 from dataclasses import dataclass
+from typing import Final
 from cursodeportes.posicion_lv95 import PosicionLV95
 from cursodeportes.tramo import Tramo
+
+
+MIN_TRAMOS_RECORRIDO: Final[int] = 1
 
 
 @dataclass(frozen=True, eq=True)
@@ -9,7 +13,7 @@ class Recorrido:
     _inicio: PosicionLV95
 
     def __post_init__(self) -> None:
-        if not self._tramos_recorrido:
+        if len(self._tramos_recorrido) < MIN_TRAMOS_RECORRIDO:
             raise ValueError("A recorrido needs at least one tramo")
         self.points()
 
