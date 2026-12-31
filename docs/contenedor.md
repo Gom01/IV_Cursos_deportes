@@ -1,13 +1,5 @@
 # Objective 5 - Choosing a base image
 
-Related to issue #48
-
-In Objective 5, I need to find a base image to create a reproducible testing environment for my project.
-
-## What the project uses
-- Python (language)
-- uv (dependency and tool manager)
-
 ## Ways of creating the image
 I saw different ways to create images in my specific case. 
 - Use a Python image and install uv
