@@ -18,4 +18,4 @@ module-name = "cursodeportes"
 [tool.pyproject-runner.tasks]
 install = "uv sync"
 check = "python -m compileall -q src"
-test = "python -B -m unittest discover -s tests"
+test = { cmd = "python -B -m unittest discover -s tests", env = { PYTHONPATH = "src" } }
