@@ -1,7 +1,7 @@
 # Objective 5 - Choosing a base image
 
 ## Requirements
-- Supports the latest Python version (3.15.3). For the images without Python, uv will install it directly.
+- Supports Python 3.14 or later and for the images without Python, uv will install a version of this range
 - Is maintained (updated during the last year at least)
 
 ## Criteria
