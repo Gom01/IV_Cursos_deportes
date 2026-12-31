@@ -21,12 +21,6 @@ To find the best image, I will first consider the execution time, because every 
 - `ubuntu:latest`: https://hub.docker.com/_/ubuntu
 - `alpine:latest`: https://hub.docker.com/_/alpine
 
-### Selection of the image
-
-To choose these images, I checked that they meet all the requirements. The image must have an OS with a shell, so that I can install Python and run the tests.
-I only kept stable images. Also, they are Docker Official Images or images made by the uv maintainers.
-I also only kept images with a tag that always gives the latest version (for example `python:3-slim` or `alpine:latest`).
-
 Other source: https://devopscycle.com/blog/how-do-you-choose-a-docker-base-image/
 
 ## Dockerfile
