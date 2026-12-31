@@ -12,38 +12,14 @@ To find the best image, I will first consider the execution time, because every 
 
 ## Search (20.12.2026)
 
-### uv images
-
-Source: https://docs.astral.sh/uv/guides/integration/docker/#getting-started
-
-- `ghcr.io/astral-sh/uv:debian-slim`
-- `ghcr.io/astral-sh/uv:alpine`
-
-### Python images
-
-Sources:
-- https://hub.docker.com/_/python
-- https://devguide.python.org/versions/
-
-Images:
-- `python:latest`
-- `python:3-slim`
-- `python:alpine`
-
-### Minimal Linux images
-
-Sources:
-- https://hub.docker.com/_/debian
-- https://www.debian.org/releases/
-- https://hub.docker.com/_/ubuntu
-- https://ubuntu.com/about/release-cycle
-- https://hub.docker.com/_/alpine
-- https://alpinelinux.org/releases/
-
-Images:
-- `debian:stable-slim`
-- `ubuntu:latest`
-- `alpine:latest`
+- `ghcr.io/astral-sh/uv:debian-slim`: https://docs.astral.sh/uv/guides/integration/docker/#getting-started
+- `ghcr.io/astral-sh/uv:alpine`: https://docs.astral.sh/uv/guides/integration/docker/#getting-started
+- `python:latest`: https://hub.docker.com/_/python
+- `python:3-slim`: https://hub.docker.com/_/python
+- `python:alpine`: https://hub.docker.com/_/python
+- `debian:stable-slim`: https://hub.docker.com/_/debian
+- `ubuntu:latest`: https://hub.docker.com/_/ubuntu
+- `alpine:latest`: https://hub.docker.com/_/alpine
 
 ### Selection of the image
 
