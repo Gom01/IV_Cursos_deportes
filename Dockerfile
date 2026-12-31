@@ -4,9 +4,9 @@ COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 
 RUN useradd cursodeportes
 
-ENV UV_PROJECT_ENVIRONMENT=/app/.venv
-ENV PYTHONPATH=/app/test/src
-ENV UV_NO_CACHE=1
+ENV UV_PROJECT_ENVIRONMENT=/app/.venv \
+    PYTHONPATH=/app/test/src \
+    UV_NO_CACHE=1
 
 COPY --chown=cursodeportes pyproject.toml uv.lock /app/
 USER cursodeportes
