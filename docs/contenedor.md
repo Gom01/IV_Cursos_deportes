@@ -5,7 +5,7 @@
 - Is maintained (updated during the last year at least)
 
 ## Criteria
-- Compressed size of the final image: the image will be downloaded every time the integration service uses it. I measure the compressed size because it is the same on all machines. If I measured the download time, it would not be the same, because it depends on the network.
+- Compressed size of the final image: the image will be downloaded every time the integration service uses it. I measure the compressed size because it is the same on all machines.
 - Performance: I will measure the time to launch the tests with the given command, because it will be used every time.
 
 To find the best image, I will first consider the execution time, because every time I launch the command, I will have to wait for this time. Then I will consider the size of the image, because it could already be downloaded, so it matters less.
