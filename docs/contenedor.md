@@ -1,11 +1,5 @@
 # Objective 5 - Choosing a base image
 
-## Ways of creating the image
-I saw different ways to create images in my specific case. 
-- Use a Python image and install uv
-- Use a uv image and install Python
-- Use a minimal Linux image and install uv and Python
-
 ## Requirements
 - Supports the latest Python version (3.15.3). For the images without Python, uv will install it directly.
 - Is maintained (updated during the last year at least)
