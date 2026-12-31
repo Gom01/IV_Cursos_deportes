@@ -1,10 +1,5 @@
 # Choosing the CI system
 
-In this objective I want to use CI systems to automate my tests.
-For that I will use two different tools:
-- One tool launches the Docker image, which contains the latest stable version of Python (`python:3-slim`)
-- The other tool launches `uv run rr test` with the oldest version which works with my project (3.14). Because when I use python 3.13 I get a NameError with PosicionLV95. I also test the version in development (3.16), so I will always be notified if something breaks.
-
 ## Requirements
 - I want to use only free tools (using the free plans)
 - It should be compatible with GitHub, be able to start my tests on push, and return the results via the Checks API.
@@ -15,8 +10,6 @@ For that I will use two different tools:
 
 ## Services (22.12.2026)
 I used this list of integration tools: https://dev.to/dev_tips/50-best-cicd-tools-for-2025-the-ultimate-guide-to-automating-your-devops-pipeline-eh1
-
-This list contains 50 tools, but I only tried GitHub Actions, CircleCI, Buildkite and Semaphore. I didn't keep Semaphore because it only sends commit statuses and doesn't use the Checks API. For the others, some were not free or needed a credit card (Travis CI, Google Cloud Build), some only send commit statuses (AppVeyor). Other tools had to be installed on my own server (Jenkins, TeamCity, Buildbot...). Some were only for deployment (Spinnaker, ArgoCD...), and finally some couldn't be used with my GitHub repository (Bitbucket Pipelines).
 
 The tools I selected:
 - GitHub Actions: https://github.com/features/actions
@@ -57,8 +50,6 @@ Time = `completed_at` - time of the push.
 ![Time of the push](../img/push.png)
 
 ## Results (22.12.2026 and 30.12.2026)
-Time in seconds from the `git push` to the `completed_at` of the check, for the 10 pushes. I tested Buildkite later, beacuse I thought that it only sent commit statuses.
-
 ### 22.12.2026
 Testing Python (slowest of the two versions):
 - GitHub Actions: 21, 14, 20, 15, 17, 16, 16, 20, 22, 15
@@ -71,8 +62,6 @@ Testing the container:
 Mean: 20.5 s, standard deviation: 5.2 s
 - CircleCI: 37, 13, 22, 40, 17, 23, 15, 17, 18, 13
 Mean: 21.5 s, standard deviation: 9.6 s
-
-The 10 pushes are the commits from [558cd2a](https://github.com/Gom01/IV_Cursos_deportes/commit/558cd2abe0624081a9e780b639b5307958e5c7a5) to [503ab7e](https://github.com/Gom01/IV_Cursos_deportes/commit/503ab7e9def252372abe5495476314cf31a00556).
 
 ### 30.12.2026
 On these pushes, GitHub Actions only launched the Python tests and CircleCI only the container.
@@ -88,8 +77,6 @@ Testing the container:
 Mean: 18.7 s, standard deviation: 1.3 s
 - CircleCI: 27, 21, 24, 40, 18, 18, 47, 41, 20, 48
 Mean: 30.4 s, standard deviation: 12.2 s
-
-The 10 pushes are the commits from [565c8d5](https://github.com/Gom01/IV_Cursos_deportes/commit/565c8d5) to [18d050f](https://github.com/Gom01/IV_Cursos_deportes/commit/18d050f).
 
 ## Choice
 For the Python tests, I choose GitHub Actions because it is the fastest. On the same pushes, its mean is 15.0 s against 18.8 s for Buildkite, and the standard deviations don't overlap. It is also faster and more regular than CircleCI (standard deviation of 2.9 s against 9.3 s).
