@@ -12,13 +12,9 @@ These links contain a list of all the tools I inspected:
 - https://github.com/cleder/awesome-python-testing: it classifies the Python testing tools by category (assertion libraries, test runners...)
 - https://haselhurst.co.uk/the-best-assertion-libraries-for-your-automated-tests/: it is only about assertion libraries, which is the first tool I had to choose.
 
-I found them on 09.12.2026 and completed the search for test runners on 16.12.2026. The tools I kept are the only ones which respect the requirements.
-
 ## Assertion tool
 
 ### Requirements:
-- It should still be maintained (one year max)
-- The tool should be mature (no less than one year)
 - The tool should work without runner (python <file>.py)
 - It should be able to check that my code raises an exception.
 
@@ -35,7 +31,7 @@ I found them on 09.12.2026 and completed the search for test runners on 16.12.20
 
 I will create a file for each tool, outside the repository, in a python 3.14 environment created with uv. Each file will be launched with `python <file>.py`, without any runner.
 
-Each file contains the same tests:
+Each files contains tests which are similar than my project:
 - Detects that my code raises a ValueError
 - Compares a float with tolerance (based on the HU1)
 - Shows the expected and obtained values when a test fails
@@ -86,20 +82,39 @@ test_assertpy()
 
 Based on the results, `assert` doesn't meet the second criterion because when a test fails, the message doesn't show the expected value and the obtained value. It also needs the `math` module to compare floats with tolerance. 
 `unittest` respects all the criteria and comes with Python, meaning that it is always maintained. `assertpy` respects all the criteria too.
-
-So both `unittest` and `assertpy` meet the two criteria. However, in the next step we need to find a framework. `unittest` is a framework which already has its own assertions, but for `assertpy` I need to look for a new tool. So `assertpy` adds no value compared to `unittest`. That's why my choice is unittest.
+So both `unittest` and `assertpy` meet the two criteria. To know which assertion tool I will use, I will test them with two frameworks.
 
 ## Framework
 
-Based on my choice for the assertion tool, I will choose unittest as the framework, because the assertion methods (`assertEqual`, `assertRaises`...) belong to the class `TestCase`, which comes from unittest.
+### Tested combinations
+- unittest (assertions and framework)
+- unittest framework with assertpy
+- pytest with assertpy
 
-Source: https://docs.python.org/3/library/unittest.html
+### Criteria
+- Execution time of the same tests
 
-## Test-runner
+### Testing method
+
+I follow the same process as for the assertion tool: I create one file for each combination, with the same tests taken from my project and I measure the execution time with hyperfine (mean of 20 runs). The best tool will be the fastest.
+
+### Results (tested on 28.12.2026)
+- unittest: 145.0 ms ± 38.5 ms
+- unittest framework with assertpy: 245.7 ms ± 38.0 ms
+- pytest with assertpy: 618.2 ms ± 50.4 ms
+
+![framework](../img/framework.png)
+
+### Choice
+
+Based on these results, unittest (assertion tool and framework) is the best choice, because it is the fastest.
+
+
+## Test runner
+
+Based on my choices for the assertion tool and framework, I need a test-runner which can run tests written with `TestCase`, the class of unittest.
 
 ### Requirements
-- It should still be maintained (one year max)
-- The tool should be mature (no less than one year)
 - Can be configured to not write its cache in the project directory
 - The runner should find and execute the tests from TestCase
 
@@ -116,22 +131,22 @@ Source: https://docs.python.org/3/library/unittest.html
 
 ### Testing method
 
-I will be using the environment created with uv, then for the six runners I will measure the time it takes to perform all the assertion tests, for that I will use hyperfine.
+I will be using the environment created with uv, then for the six runners I will measure the time it takes to perform all the test that I have in my project, for that I will use hyperfine.
 
 - I will run these tests several times and measure them
 - I will check if the cache can be disabled, or moved
 
-### Results (tested on 16.12.2026)
+### Results (tested on 21.12.2026)
 
 I started the measurements with the execution time of the tests with hyperfine (mean of 20 runs), and we see a real difference.
 
 Results:
-- unittest: 132.3 ms ± 23.6 ms
-- nose2: 250.3 ms ± 24.2 ms
-- testtools: 257.7 ms ± 42.6 ms
-- zope.testrunner: 382.3 ms ± 50.7 ms
-- unittest-parallel: 495.3 ms ± 61.7 ms
-- pytest: 663.8 ms ± 51.5 ms
+- unittest: 61.6 ms ± 4.0 ms
+- nose2: 139.4 ms ± 7.8 ms
+- testtools: 176.7 ms ± 12.1 ms
+- zope.testrunner: 269.3 ms ± 15.2 ms
+- unittest-parallel: 453.0 ms ± 22.3 ms
+- pytest: 546.5 ms ± 12.1 ms
 
 ![execution_time](../img/execution_time.png)
 
@@ -150,26 +165,4 @@ We can see that unittest doesn't write any cache file in the directory with this
 
 ### Choice
 
-Based on the results, I choose unittest because it is the fastest (132.3 ms), and by far.
-
-## F.I.R.S.T.
-I apply the F.I.R.S.T. principles to create all my tests.
-
-- Fast: my tests are fast to run, because I use data which is written directly in the tests, so there is no need to look into a database or something else.
-- Independent: every test recreates a new network (red_senderos) before each test, so no test depends on another one.
-- Repeatable: the tests can be repeated, because they only use data which is written in the tests, so they are deterministic.
-- Self-validating: the assertions decide alone if a test passes or fails. With the name of the test and the assertion, we can easily see which tests don't pass, and why.
-- Timely: the tests were always created before, and then I added the code after (visible in the commits).
-
-
-## Real tests
-
-Based on the Hito 1, I need to add a test with real data. That's why I chose a route near my hometown, took its tramos from the swisstopo file, and measured the same route on map.geo.admin.ch to be sure that my code is working.
-
-- map.geo.admin.ch: 173.20 m
-- my code: 177.1 m
-
-A margin of 5 m is accepted, because the measure on the map does not follow exactly the points of swisstopo.
-
-I made a screenshot of the measure on map.geo.admin.ch.
-![real data test](../img/real_test.png)
+Based on the results, I choose unittest because it is the fastest (61.6 ms), and by far.
