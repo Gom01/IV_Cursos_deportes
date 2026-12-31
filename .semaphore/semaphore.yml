@@ -9,6 +9,6 @@ blocks:
     task:
       jobs:
         - name: tests
-        - commands:
+          commands:
             - checkout
             - docker run -t -v `pwd`:/app/test gom01/iv_cursos_deportes
