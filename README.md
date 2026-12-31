@@ -115,7 +115,7 @@ uv run rr check
 ```
 
 - `uv run rr install`: crea el entorno virtual e instala las dependencias de desarrollo, con las versiones fijadas en `uv.lock`.
-- `uv run rr test`: lanza los tests con pytest. No hay test en este momento.
+- `uv run rr test`: lanza los tests con unittest, sin crear caché (`-B`).
 - `uv run rr check`: comprueba solo la sintaxis del código, incluidas las entidades del modelo. Compila los ficheros sin ejecutarlos, así que detecta los errores de sintaxis sin lanzar el programa.
 
 - [docs/automatizacion.md](docs/automatizacion.md)
