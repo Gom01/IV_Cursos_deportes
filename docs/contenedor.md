@@ -23,34 +23,7 @@ To find the best image, I will first consider the execution time, because every 
 
 Other source: https://devopscycle.com/blog/how-do-you-choose-a-docker-base-image/
 
-## Dockerfile
-
-Example of the Dockerfile with the latest Alpine image:
-
-```dockerfile
-FROM alpine:latest
-
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /bin/
-
-RUN adduser -D -H unprivileged
-
-ENV UV_PROJECT_ENVIRONMENT=/app/.venv
-ENV UV_PYTHON_INSTALL_DIR=/app/python
-ENV PYTHONPATH=/app/test/src
-ENV UV_NO_CACHE=1
-
-COPY --chown=unprivileged pyproject.toml uv.lock /app/
-USER unprivileged
-
-RUN uv sync --locked --no-install-project --project /app/
-
-WORKDIR /app/test
-ENTRYPOINT ["uv", "run", "--no-sync", "rr", "test"]
-```
-
-## Testing
-
-For each image I chose, I will:
+## Testing method
 1. Create the complete Dockerfile, containing the base image, uv and Python.
 2. Measure the size of the final image.
 3. Measure the performance of the image, meaning I will launch the command and measure the time it takes. ```docker run -u 1001 -t -v `pwd`:/app/test [nick-estudiante]/[nombre-del-repo]```
@@ -69,15 +42,14 @@ On the server, the time will be a bit different, but the groups will stay the sa
 
 Mean wall time ± standard deviation, compressed size, and last update of the base image
 For all of them, the Python version in the final image is 3.15.3.
-- `python:latest`: 1.508 s ± 0.111, 439 MB, 19.12.2026
-- `debian:stable-slim`: 1.645 s ± 0.154, 83.5 MB, 18.12.2026
-- `ubuntu:latest`: 1.665 s ± 0.197, 95.7 MB, 03.12.2026
-- `python:3-slim`: 1.678 s ± 0.097, 63.9 MB, 19.12.2026
-- `ghcr.io/astral-sh/uv:debian-slim`: 1.807 s ± 0.110, 84.1 MB, 17.12.2026
-- `python:alpine`: 2.026 s ± 0.295, 39.3 MB, 16.12.2026
-- `alpine:latest`: 2.198 s ± 0.148, 50.7 MB, 16.12.2026
-- `ghcr.io/astral-sh/uv:alpine`: 2.455 s ± 0.213, 51.5 MB, 17.12.2026
-
+- `python:latest`: 1.508 s ± 0.111, 439 MB
+- `debian:stable-slim`: 1.645 s ± 0.154, 83.5 MB
+- `ubuntu:latest`: 1.665 s ± 0.197, 95.7 MB
+- `python:3-slim`: 1.678 s ± 0.097, 63.9 MB
+- `ghcr.io/astral-sh/uv:debian-slim`: 1.807 s ± 0.110, 84.1 MB
+- `python:alpine`: 2.026 s ± 0.295, 39.3 MB
+- `alpine:latest`: 2.198 s ± 0.148, 50.7 MB
+- `ghcr.io/astral-sh/uv:alpine`: 2.455 s ± 0.213, 51.5 MB
 
 ![hyperfine](../img/container.png)
 ![size](../img/size.png)
