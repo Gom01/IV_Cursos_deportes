@@ -51,16 +51,24 @@ Time = `completed_at` - time of the push.
 
 ## Results (31.12.2026)
 Testing Python (slowest of the two versions):
-- GitHub Actions: 
-- CircleCI:
-- Buildkite:
-- Semaphore
+- GitHub Actions: 15, 15, 12, 13, 16, 11, 13, 17, 12, 14
+Mean: 13.8 s, standard deviation: 1.9 s
+- CircleCI: 12, 10, 12, 16, 13, 10, 10, 11, 13, 15
+Mean: 12.2 s, standard deviation: 2.1 s
+- Buildkite: 18, 18, 18, 18, 19, 18, 18, 17, 18, 18
+Mean: 18.0 s, standard deviation: 0.5 s
+- Semaphore: 14, 13, 13, 14, 13, 12, 13, 14, 12, 15
+Mean: 13.3 s, standard deviation: 0.9 s
 
 Testing the container:
-- GitHub Actions: 
-- CircleCI:
-- Buildkite:
-- Semaphore:
+- GitHub Actions: 14, 17, 16, 14, 20, 15, 14, 17, 17, 17
+Mean: 16.1 s, standard deviation: 1.9 s
+- CircleCI: 16, 16, 15, 21, 17, 12, 12, 13, 18, 17
+Mean: 15.7 s, standard deviation: 2.8 s
+- Buildkite: 18, 17, 17, 17, 18, 17, 17, 17, 18, 18
+Mean: 17.4 s, standard deviation: 0.5 s
+- Semaphore: 15, 15, 14, 16, 15, 13, 15, 16, 15, 16
+Mean: 15.0 s, standard deviation: 0.9 s
 
 ## Choice
 ...
