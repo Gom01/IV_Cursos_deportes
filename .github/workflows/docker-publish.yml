@@ -1,0 +1,26 @@
+name: Build and Push Docker Image
+
+on:
+  push:
+    branches:
+      - main
+      - Objetivo-5
+    paths:
+      - 'Dockerfile'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - '.github/workflows/docker-publish.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: docker/login-action@v4
+        with:
+          username: ${{ vars.IV_CURSOS_DEPORTES_NAME }}
+          password: ${{ secrets.IV_CURSOS_DEPORTES_KEY }}
+
+      - uses: docker/build-push-action@v7
+        with:
+          push: true
+          tags: ${{ vars.IV_CURSOS_DEPORTES_NAME }}/iv_cursos_deportes:latest
