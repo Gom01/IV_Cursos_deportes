@@ -21,15 +21,14 @@ To find the best image, I will first consider the execution time, because every 
 - `ubuntu:latest`: https://hub.docker.com/_/ubuntu
 - `alpine:latest`: https://hub.docker.com/_/alpine
 
-Other source: https://devopscycle.com/blog/how-do-you-choose-a-docker-base-image/
-
 ## Testing method
 1. Create the complete Dockerfile, containing the base image, uv and Python.
 2. Measure the size of the final image.
-3. Measure the performance of the image, meaning I will launch the command and measure the time it takes. ```docker run -u 1001 -t -v `pwd`:/app/test [nick-estudiante]/[nombre-del-repo]```
+3. Measure the performance of the image, meaning I will launch the given command and measure the time it takes.
 
 ### Script:
-I'm measuring the time with hyperfine.
+I'm measuring the time with hyperfine. I used the same command for the 8 images.
+
 ```bash
 hyperfine --warmup 3 --runs 20 \
   "docker run -u 1001 -t -v `pwd`:/app/test test-python-latest"
@@ -38,9 +37,7 @@ hyperfine --warmup 3 --runs 20 \
 
 ## Results (20.12.2026)
 
-On the server, the time will be a bit different, but the groups will stay the same, because I used the same conditions.
-
-Mean wall time ± standard deviation, compressed size, and last update of the base image
+I have the mean wall time ± standard deviation and compressed size for each images.
 For all of them, the Python version in the final image is 3.15.3.
 - `python:latest`: 1.508 s ± 0.111, 439 MB
 - `debian:stable-slim`: 1.645 s ± 0.154, 83.5 MB
@@ -55,9 +52,11 @@ For all of them, the Python version in the final image is 3.15.3.
 ![size](../img/size.png)
 
 ## Conclusion
-Based on the results, we can see that the glibc-based images have almost the same execution time, around 1.6 s, because their standard deviations overlap. So they are the fastest group. In this group, I will look for the image with the smallest size. For the size, we see that `python:3-slim` (63.9 MB) is lighter than the other images of this group.
+Based on the results, we can see that the glibc-based images have almost the same execution time, around 1.6s. 
 
-We notice that a smaller size does not mean a faster execution: for example, `python:alpine` is the smallest image (39.3 MB), but it takes more time (2.026 s, compared to 1.678 s for `python:3-slim`). I don't consider `python:latest` because its size (439 MB) is bigger than the others of the group. Based on all that, I will choose the image `python:3-slim`.
+In this group, I will look for the image with the smallest size. For the size, we see that `python:3-slim` (63.9 MB) is lighter than the other images of this group.
+
+Based on all that, I will choose the image `python:3-slim`.
 
 ## Rebuilding the image
 
