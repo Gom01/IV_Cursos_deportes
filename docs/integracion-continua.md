@@ -18,28 +18,24 @@ The tools I selected:
 - Semaphore: https://semaphore.io/
 
 ## How I will test it
-For the tests I will push 10 times on my branch, and measure the time it takes for each CI system. I will use the time between the `git push`, noted with the command `date`, and the moment when the result appears on GitHub. Between each attempt, I will wait until everything is finished.
+For the tests I will push 10 times on my branch, and measure the time it takes for each CI system. I will use the time between the `git push`, and the moment when the result appears on GitHub. Between each attempt, I will wait until everything is finished.
 
 For each tool I created one configuration file. At each push, each tool will:
-- launch the tests with Python 3.14
-- launch the tests with Python 3.16
+- launch the tests with Python 3.14 (minimum version)
+- launch the tests with Python (development version)
 - launch the Docker container
 
 These three tasks run in parallel, and all the tools start on the same push.
 
-I will then calculate the mean and the standard deviation for each tool and each role. For each role, I will choose the fastest tool.
-
-I added three rules after the measurements:
-- I will use three different tools, one for each role. I choose them in this order, the container, Python 3.14 and the development version of Python.
+I will then calculate the mean and the standard deviation for each tool and each role. For each role, I will choose the fastest tool, with two rules that I added after the measurements:
+- I will use three different tools, one for each role. I choose them in this order, the container, Python 3.14 and the development version of Python, because the container is the task that usually takes the most time.
 - If the means are too close to decide only with the speed (mean ± standard deviation overlap), I choose the most regular tool (the smallest standard deviation). This matters because the developer then knows how long he will have to wait.
-- If a tool is already used for one role, I cannot use it for another one.
 
-## Script and example
-For this we cannot use hyperfine, so I decided to measure by hand my results.
+## Script
 
-First, I noted the start time and pushed an empty commit:
+I noted the start time and pushed an empty commit:
 ```bash
-git commit --allow-empty -m "refs #52 Taking the measurements <id>" && date -u && git push
+git commit --allow-empty -m "refs #52 Final measurement <id>" && date -u && git push
 ```
 
 When everything was finished, I read the time of each result on GitHub (the second command is for Semaphore):
@@ -47,8 +43,6 @@ When everything was finished, I read the time of each result on GitHub (the seco
 gh api repos/Gom01/IV_Cursos_deportes/commits/b98b943/check-runs --jq '.check_runs[] | .name, .completed_at'
 gh api repos/Gom01/IV_Cursos_deportes/commits/b98b943/statuses --jq '.[] | .context, .state, .created_at'
 ```
-
-Time = time of the result - time of the push.
 
 ![Results of one test](../img/github_ci.png)
 
