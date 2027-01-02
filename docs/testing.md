@@ -1,12 +1,5 @@
 # Objective 4 - Choice of tests tools
 
-For the objective 4 I need to find tools to test my code, for that I will have to find the following:
-- assertion tool : checks if the result matches the expected result
-- test runner : the tool which launches the different tests
-- framework : structure that helps to organise the tests
-
-In one sentence, the framework organizes the tests, the test runner launches them, and the tests contain the assertions.
-
 ## Sources
 These links contain a list of all the tools I inspected:
 - https://github.com/cleder/awesome-python-testing: it classifies the Python testing tools by category (assertion libraries, test runners...)
@@ -35,30 +28,6 @@ Each files contains tests which are similar than my project:
 - Detects that my code raises a ValueError
 - Compares a float with tolerance (based on the HU1)
 - Shows the expected and obtained values when a test fails
-
-This is an example of tests that I used: 
-```python
-def verify_distance(distance):
-    if distance < 0:
-        raise ValueError("The distance cannot be negative")
-    return distance
-
-
-def test_assertpy():
-    assert_that(verify_distance).raises(ValueError).when_called_with(-5).is_equal_to("The distance cannot be negative")
-    print("The ValueError and its message are checked")
-
-    assert_that(8.7 + 1.1).is_close_to(9.8, 0.0001)
-    print("Check that 8.7 + 1.1 is close to 9.8 (with tolerance 0.0001)")
-    try:
-        assert_that(8.7 + 1.1).is_equal_to(9.8)
-    except AssertionError as error:
-        print("Check without tolerance: ", error)
-
-    print("Check that the test should fail")
-    assert_that(16.0).is_equal_to(17.0)
-test_assertpy()
-```
 
 ### Results (tested on 09/12/2026)
 - assertpy:
@@ -95,7 +64,6 @@ So both `unittest` and `assertpy` meet the two criteria. To know which assertion
 - Execution time of the same tests
 
 ### Testing method
-
 I follow the same process as for the assertion tool: I create one file for each combination, with the same tests taken from my project and I measure the execution time with hyperfine (mean of 20 runs). The best tool will be the fastest.
 
 ### Results (tested on 28.12.2026)
@@ -106,12 +74,10 @@ I follow the same process as for the assertion tool: I create one file for each 
 ![framework](../img/framework.png)
 
 ### Choice
-
 Based on these results, unittest (assertion tool and framework) is the best choice, because it is the fastest.
 
 
 ## Test runner
-
 Based on my choices for the assertion tool and framework, I need a test-runner which can run tests written with `TestCase`, the class of unittest.
 
 ### Requirements
@@ -130,14 +96,12 @@ Based on my choices for the assertion tool and framework, I need a test-runner w
 - zope.testrunner : https://pypi.org/project/zope.testrunner/ (first version: 29.04.2010, last version: 19.11.2026)
 
 ### Testing method
-
 I will be using the environment created with uv, then for the six runners I will measure the time it takes to perform all the test that I have in my project, for that I will use hyperfine.
 
 - I will run these tests several times and measure them
 - I will check if the cache can be disabled, or moved
 
 ### Results (tested on 21.12.2026)
-
 I started the measurements with the execution time of the tests with hyperfine (mean of 20 runs), and we see a real difference.
 
 Results:
@@ -164,5 +128,4 @@ We can see that unittest doesn't write any cache file in the directory with this
 ![cache](../img/cache.png)
 
 ### Choice
-
 Based on the results, I choose unittest because it is the fastest (61.6 ms), and by far.

@@ -1,19 +1,15 @@
 version: 2.1
 
 jobs:
-    container:
+    python:
         machine:
             image: ubuntu-2404:current
         steps:
             - checkout
-            - run:
-                name: Building the docker image
-                command: docker build -t gom01/iv_cursos_deportes .
-            - run:
-                name: Run the tests in the container
-                command: docker run -t -v `pwd`:/app/test gom01/iv_cursos_deportes
+            - run: curl -LsSf https://astral.sh/uv/install.sh | sh
+            - run: ~/.local/bin/uv run --managed-python --python ">=3a0" rr test
 
 workflows:
-    container:
+    python-development:
         jobs:
-            - container
+            - python
