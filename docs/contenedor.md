@@ -51,15 +51,13 @@ For all of them, the Python version in the final image is 3.15.3.
 ![hyperfine](../img/container.png)
 ![size](../img/size.png)
 
-## Conclusion
-Based on the results, we can see that the glibc-based images have almost the same execution time, around 1.6s. 
-
-In this group, I will look for the image with the smallest size. For the size, we see that `python:3-slim` (63.9 MB) is lighter than the other images of this group.
-
-Based on all that, I will choose the image `python:3-slim`.
+## Choice
+Based on the results, we can see that `python:latest`, `debian:stable-slim`, `ubuntu:latest` and `python:3-slim` have almost the same time (around 1.6s). A small difference like this (0.17s at most) means that the images are equivalent.
+I don't consider the others because the difference is bigger (at least 0.3s).
+In this group, `python:3-slim` is the smallest image (63.9 MB), so I choose it.
 
 ## Rebuilding the image
 
-The image is rebuilt when the workflow, the `Dockerfile`, `pyproject.toml` or `uv.lock` is modified, because these files are used inside the image or used to make it.
+The image is rebuilt when the workflow, the `Dockerfile`, `pyproject.toml` or `uv.lock` is modified, because these files are used to build it.
 When my code, tests or documentation change, I don't need to rebuild the image, because the project folder is mounted directly in the container, in `/app/test`.
 `Objetivo-5` is there to publish the image before merging into `main`.
