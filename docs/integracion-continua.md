@@ -51,7 +51,6 @@ gh api repos/Gom01/IV_Cursos_deportes/commits/b98b943/statuses --jq '.[] | .cont
 Time = time of the result - time of the push.
 
 ![Results of one test](../img/github_ci.png)
-![Time of the push](../img/push.png)
 
 ## Results (31.12.2026)
 Testing the container:
