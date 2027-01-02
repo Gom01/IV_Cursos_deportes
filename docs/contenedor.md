@@ -60,4 +60,3 @@ In this group, `python:3-slim` is the smallest image (63.9 MB), so I choose it.
 
 The image is rebuilt when the workflow, the `Dockerfile`, `pyproject.toml` or `uv.lock` is modified, because these files are used to build it.
 When my code, tests or documentation change, I don't need to rebuild the image, because the project folder is mounted directly in the container, in `/app/test`.
-`Objetivo-5` is there to publish the image before merging into `main`.

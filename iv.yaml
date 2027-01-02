@@ -4,3 +4,4 @@ automatizar:
   fichero: pyproject.toml
   orden: uv run rr
 test: tests/test_red_senderos.py
+CI: .github/workflows/tests.yml

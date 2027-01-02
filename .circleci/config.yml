@@ -1,0 +1,15 @@
+version: 2.1
+
+jobs:
+    python:
+        machine:
+            image: ubuntu-2404:current
+        steps:
+            - checkout
+            - run: curl -LsSf https://astral.sh/uv/install.sh | sh
+            - run: ~/.local/bin/uv run --managed-python --python ">=3a0" rr test
+
+workflows:
+    python-development:
+        jobs:
+            - python

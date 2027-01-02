@@ -1,0 +1,13 @@
+name: Testing Python 3.14
+
+on: push
+
+jobs:
+    python:
+        runs-on: ubuntu-24.04
+        steps:
+            - uses: actions/checkout@v7
+            - name: Install uv
+              run: curl -LsSf https://astral.sh/uv/install.sh | sh
+            - name: Run the tests
+              run: ~/.local/bin/uv run --managed-python --python 3.14 rr test

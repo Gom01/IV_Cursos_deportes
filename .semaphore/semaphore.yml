@@ -1,0 +1,14 @@
+version: v1.0
+name: Testing the container
+agent:
+  machine:
+    type: f1-standard-2
+    os_image: ubuntu2404
+blocks:
+  - name: container
+    task:
+      jobs:
+        - name: tests
+          commands:
+            - checkout
+            - docker run -t -v `pwd`:/app/test gom01/iv_cursos_deportes
