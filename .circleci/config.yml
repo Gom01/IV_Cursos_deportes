@@ -6,12 +6,8 @@ jobs:
             image: ubuntu-2404:current
         steps:
             - checkout
-            - run:
-                name: Install uv
-                command: curl -LsSf https://astral.sh/uv/install.sh | sh
-            - run:
-                name: Run the tests
-                command: ~/.local/bin/uv run --managed-python --python ">=3a0" rr test
+            - run: curl -LsSf https://astral.sh/uv/install.sh | sh
+            - run: ~/.local/bin/uv run --managed-python --python ">=3a0" rr test
 
 workflows:
     python-development:
